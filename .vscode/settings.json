@@ -41,5 +41,6 @@
   "python.terminal.useEnvFile": true,
   "cmake.configureOnOpen": false,
   "cmake.configureOnEdit": false,
-  "cmake.automaticReconfigure": false
+  "cmake.automaticReconfigure": false,
+  "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf"
 }

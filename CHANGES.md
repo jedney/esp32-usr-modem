@@ -11,6 +11,12 @@ Every change that is pushed bumps `VERSION` and adds an entry here (`python scri
 
 ## [Unreleased]
 
+## [3.1] - 2026-12-29
+
+### Added
+
+- README: confirmed settings for using the modem with TheA1200 over USB on its standard firmware, for Workbench and Amiga Game Selector, with examples of BBS calls and ZModem in Term and PPP in MiamiDX.
+
 ## [3.0] - 2026-11-18
 
 A fresh start on a new platform. Nothing from v2 is migrated: flash over USB after a full erase.

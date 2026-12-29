@@ -474,6 +474,79 @@ If your cable lacks handshake lines, correct the cable before relying on transfe
 
 For a quick BBS session without a serial cable or guest configuration, use the browser terminal instead. It can make Telnet, raw and SSH calls; PPP, SLIP, Client Tests and the modem's diagnostic file-transfer commands require a serial port.
 
+### TheA1200 through USB
+
+The modem works with TheA1200 on its standard firmware: no modification, hack or extra driver is needed. It has been tested with Term 4.8 and MiamiDX (PPP) on Amiga Game Selector (AGS) 3.1.
+
+TheA1200's own menu has no serial port setting, so set the port in the emulator's configuration file on the USB stick:
+
+1. Switch TheA1200 off, put its USB stick in a PC, and back up the configuration file. For AGS this is `AGS/Amiga Game Selector.cfg`; for the standard Workbench it is `thea1200_system.uae`.
+2. Open the file in a text editor and set the lines below. Edit a line that is already there rather than adding it a second time, and leave no spaces around the `=`.
+
+   For **AGS**, you only need these three:
+
+   ```ini
+   serial_port=/dev/ttyACM0
+   serial_hardware_ctsrts=false
+   serial_translate=false
+   ```
+
+   For the **standard Workbench**, the full set of confirmed settings is:
+
+   ```ini
+   serial_port=/dev/ttyACM0
+   serial_on_demand=false
+   serial_hardware_ctsrts=false
+   serial_direct=false
+   serial_translate=false
+   bsdsocket_emu=false
+   ```
+
+3. Connect the modem's **rear USB-C socket** to TheA1200 with a data-capable cable, and switch the modem on before you start Workbench or AGS. The emulator opens the port only when it starts.
+4. In the Amiga program, choose `serial.device`, unit 0. Type `AT` in a terminal program; you should receive `OK`.
+
+If the serial settings disappear, check the file again: TheA1200's menu can replace it with a standard one.
+
+#### Call a BBS with Term
+
+Set Term to 8N1 with ANSI/VT220 emulation and ZModem transfers. A phonebook entry can hold a host name and port in place of a telephone number, such as `bbs.retro32.com:1337`.
+
+![Term 4.8 on TheA1200, connected to the Retro32 BBS](screenshots/TheA1200%20BBS.jpeg)
+
+ZModem downloads work too. This one is running at about 12,000 characters per second with no errors:
+
+![A ZModem download in Term on TheA1200](screenshots/TheA1200%20ZModem.jpeg)
+
+#### Go online with MiamiDX
+
+Create these three entries in MiamiDX, then save the settings and choose **Online**:
+
+| Page | Setting | Value |
+|---|---|---|
+| **Hardware** | Type | serial device driver |
+| | Driver and unit | `DEVS:serial.device`, unit 0 |
+| | Speed and serial mode | 115200, 8N1 |
+| | Flow control | RTS/CTS |
+| | MTU | 552 |
+| | Use CD | off |
+| | EOF mode | auto |
+| **Hardware → Modem settings** | DTR mode | ignore |
+| | Init string and exit string | empty |
+| | Dial prefix and suffix | `ATD` and `\r` |
+| | Escape char | `+` |
+| | Null modem | off |
+| **Dialer** | Phone number | `666` |
+| | Login ID and password | anything; the modem accepts any login |
+| **Interfaces** | Type | PPP dial-out, using the hardware and dialer entries above |
+| | IP type and gateway type | dynamic |
+| **Interfaces → TCP/IP settings** | Use ICMP | on |
+| | Get dynamic DNS servers | verify&add |
+| | DHCP | enabled |
+
+![MiamiDX hardware and modem settings on TheA1200](screenshots/TheA1200%20Miami.jpeg)
+
+[Use PPP or SLIP for Internet access](#use-ppp-or-slip-for-internet-access) explains how the modem's Internet connection works.
+
 ## 10. Make your first call
 
 Once Wi-Fi is connected and your chosen terminal responds to `AT`, you are ready to dial.
@@ -623,7 +696,7 @@ For everyday use, the [complete AT command reference](docs/COMMANDS.md) is the n
 |---|---|
 | [`case/`](case/) | Bambu Studio print projects, individual STL parts, label artwork, construction drawings and fastener notes |
 | [`electronics/`](electronics/) | Final build brief, pinmap, component datasheets, product references and component models |
-| [`screenshots/`](screenshots/) | Photos of the build and examples of the browser interface and diagnostics |
+| [`screenshots/`](screenshots/) | Photos of the build and examples of the browser interface, diagnostics and TheA1200 |
 | [`src/`](src/) | Main firmware and the code joining serial ports, console and diagnostics together |
 | [`lib/`](lib/) | Modem commands, calls, networking, settings, sound and other modules; `lib/hw` contains the hardware access layer |
 | [`components/`](components/) | Project-specific framework component configuration, including native USB |
