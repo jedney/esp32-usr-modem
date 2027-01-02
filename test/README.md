@@ -50,7 +50,7 @@ Section numbers refer to the firmware spec (`docs/SPEC.md`).
 | Telnet storm bounded, two ends settle, full send queue stops reading; `S7` doesn't cut the handshake | `test_calls` | — | `test_calls.py` |
 | TCP keepalive on call sockets | — (lwIP only; checked by the s3 build) | — | Bench: pull the caller's network cable, `NO CARRIER` in about 2 minutes |
 | PPP and SLIP, aliases, private /30, NAT, hang-up; table of malformed LCP/IPCP/PAP/IP frames; lwIP and loop task stack headroom at least 1 KB after the traffic; PPP replies built off the stack (3.6) | `test_internet` | `test_internet` | `test_internet.py`; `interop/serial_pppd.py` |
-| PPP on the local network, `&L1` in S55: DHCP lease, probe, renewal and release, ARP answers, malformed and foreign replies, no address → NO DIAL TONE, menu item (3.6) | `test_internet` (`lan_lease_cases.h`), `test_atcmd`, `test_config_services`, `test_config` | `test_internet` | `test_internet.py` |
+| PPP on the local network, `&L1` in S55: DHCP lease, probe, renewal and release, most replies lost, router told of the address, ARP answers, malformed and foreign replies, no address → NO DIAL TONE, menu item (3.6) | `test_internet` (`lan_lease_cases.h`), `test_atcmd`, `test_config_services`, `test_config` | `test_internet` | `test_internet.py` |
 | Tones: UK dial, busy, ring, DTMF, pulse (3.4) | `test_hwtest`, `test_answer` | `test_hw`, `test_answer` | `test_hwtest.py`, `test_calls.py` |
 | Handshake WAV playback per speed (3.4) | `test_calls`, `scripts/test_sound_catalog.py` | `test_calls` | `test_calls.py` |
 | Volume: pot, `ATL`, `ATM`, no cap (full volume = full scale); call tones at the recordings' RMS (2.3, 3.4) | `test_hwtest`, `test_calls` | `test_calls`, `test_hw` | `AT*HWPOT=TONE`, `AT*HWTEST` |

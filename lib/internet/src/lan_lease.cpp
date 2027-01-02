@@ -21,9 +21,13 @@ enum : uint8_t {
     kRelease
 };  // RFC 2132 message types
 
-constexpr uint32_t kRetryMs = 2500;
-constexpr uint8_t kMaxRequests = 6;  // 15 s without a lease, then Failed
-constexpr uint32_t kProbeMs = 200;   // three ARP probes, then one more gap to listen
+// The server answers by broadcast, which Wi-Fi does not repeat: a modem far from its access
+// point can miss most of them. So everything that waits for an answer is asked often.
+constexpr uint32_t kRetryMs = 500;
+constexpr uint8_t kMaxRequests = 40;  // 20 s without a lease, then Failed
+constexpr uint32_t kMinRenewMs = 1000, kMaxRenewMs = 60000;
+constexpr uint32_t kRouterMs = 30000;  // how often the router is told where the address is
+constexpr uint32_t kProbeMs = 200;     // three ARP probes, then one more gap to listen
 constexpr uint8_t kProbes = 3, kAnnouncements = 2;
 constexpr uint32_t kAnnounceMs = 1000;
 constexpr uint32_t kMinLeaseS = 60, kMaxLeaseS = 7 * 24 * 3600;  // well inside a 32-bit ms clock
@@ -54,7 +58,7 @@ uint16_t fold(uint32_t total) {
 }
 struct Reply {
     uint8_t type = 0;
-    uint32_t address = 0, server = 0, seconds = 0;
+    uint32_t address = 0, server = 0, seconds = 0, router = 0;
 };
 // A DHCP reply to (xid, mac), with every length checked. False for anything else.
 bool parse(const uint8_t *frame, size_t length, uint32_t xid, const uint8_t *mac, Reply *out) {
@@ -92,6 +96,8 @@ bool parse(const uint8_t *frame, size_t length, uint32_t xid, const uint8_t *mac
             out->server = be32(value);
         else if (code == 51 && size == 4)
             out->seconds = be32(value);
+        else if (code == 3 && size >= 4)
+            out->router = be32(value);
         i += size_t(size) + 2;
     }
     return true;
@@ -184,6 +190,13 @@ size_t LanLease::poll(uint32_t now, uint8_t *out, size_t cap) {
                 sentAt_ = now;
                 return arpFrame(1, kBroadcast, address_, address_, out);
             }
+            // The router's own ARP request for the address is a broadcast that can get lost.
+            // A request from the address gives it the same answer, and this way is reliable.
+            if (router_ && (!told_ || now - toldAt_ >= kRouterMs)) {
+                told_ = true;
+                toldAt_ = now;
+                return arpFrame(1, kBroadcast, address_, router_, out);
+            }
             if (!leaseMs_)
                 return 0;
             const uint32_t age = now - boundAt_;
@@ -191,8 +204,10 @@ size_t LanLease::poll(uint32_t now, uint8_t *out, size_t cap) {
                 step_ = Step::Failed;
                 return 0;
             }
-            // Renew from half-way, eight times at most before the lease runs out.
-            if (age < leaseMs_ / 2 || (renewing_ && now - requestedAt_ < leaseMs_ / 16))
+            // Renew from half-way, until an answer gets through or the lease runs out.
+            if (age < leaseMs_ / 2 ||
+                (renewing_ &&
+                 now - requestedAt_ < std::clamp(leaseMs_ / 256, kMinRenewMs, kMaxRenewMs)))
                 return 0;
             renewing_ = true;
             requestedAt_ = now;
@@ -243,6 +258,10 @@ bool LanLease::input(const uint8_t *frame, size_t length, uint32_t now) {
         if (step_ == Step::Request) {
             step_ = Step::Probe;
             arps_ = 0;
+            const bool near = (reply.router & mask_) == (stationIp_ & mask_);
+            router_ =
+                near && reply.router != stationIp_ && reply.router != address_ ? reply.router : 0;
+            told_ = false;
         }
     }
     return true;

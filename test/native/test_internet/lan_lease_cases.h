@@ -44,7 +44,7 @@ inline uint32_t number(const Bytes &b) {
     return b.empty() ? 0 : get(b, 0, unsigned(b.size()));
 }
 inline Bytes reply(uint8_t type, uint32_t address, uint32_t seconds = 3600, uint32_t xid = kXid,
-                   const uint8_t *mac = kMade) {
+                   const uint8_t *mac = kMade, uint32_t router = 0) {
     Bytes m{2, 1, 6, 0};
     add(m, xid, 4);
     add(m, 0x8000, 4);
@@ -59,6 +59,12 @@ inline Bytes reply(uint8_t type, uint32_t address, uint32_t seconds = 3600, uint
     m.push_back(51);
     m.push_back(4);
     add(m, seconds, 4);
+    if (router) {
+        m.push_back(3);
+        m.push_back(8);  // two routers: the first counts
+        add(m, router, 4);
+        add(m, 0x0a000002, 4);
+    }
     m.push_back(255);
     Bytes f(12, 0xff);
     add(f, 0x0800, 2);
@@ -129,13 +135,13 @@ struct Rig {
         TEST_ASSERT_EQUAL(type, number(option(f, 53)));
         TEST_ASSERT_EQUAL_MEMORY(kMade, option(f, 61).data() + 1, 6);
     }
-    void bind(uint32_t seconds = 3600) {
+    void bind(uint32_t seconds = 3600, uint32_t router = 0) {
         dhcp(1);
         TEST_ASSERT_TRUE(in(reply(2, kAddress)));
         const Bytes request = dhcp(3);
         TEST_ASSERT_EQUAL_HEX32(kAddress, number(option(request, 50)));
         TEST_ASSERT_EQUAL_HEX32(kServer, number(option(request, 54)));
-        TEST_ASSERT_TRUE(in(reply(5, kAddress, seconds)));
+        TEST_ASSERT_TRUE(in(reply(5, kAddress, seconds, kXid, kMade, router)));
         for (unsigned i = 0; i < 3; ++i) {
             const Bytes probe = out();
             TEST_ASSERT_EQUAL(42, probe.size());
@@ -150,9 +156,20 @@ struct Rig {
         TEST_ASSERT_EQUAL_HEX32(kAddress, get(announcement, 28, 4));
         TEST_ASSERT_EQUAL(dialup::LeaseState::Bound, lease.state());
         TEST_ASSERT_EQUAL_HEX32(kAddress, lease.address());
+        if (router)
+            toldRouter(router);
         now += 1000;
         TEST_ASSERT_EQUAL(42, out().size());
         TEST_ASSERT_EQUAL(0, out().size());
+    }
+    // An ARP request from the computer's address: the router learns where that address is.
+    void toldRouter(uint32_t router) {
+        const Bytes f = out();
+        TEST_ASSERT_EQUAL(42, f.size());
+        TEST_ASSERT_EQUAL(1, get(f, 20, 2));
+        TEST_ASSERT_EQUAL_MEMORY(kStation, f.data() + 22, 6);
+        TEST_ASSERT_EQUAL_HEX32(kAddress, get(f, 28, 4));
+        TEST_ASSERT_EQUAL_HEX32(router, get(f, 38, 4));
     }
 };
 
@@ -161,6 +178,48 @@ inline void test_lease_gets_probes_and_announces_an_address() {
     normal.bind();
     Rig wrap(0xffffff00u);  // the millisecond clock wraps in the middle
     wrap.bind();
+}
+// Wi-Fi broadcasts are not repeated, and a distant modem can miss most of them.
+inline void test_lease_survives_a_network_that_loses_most_replies() {
+    Rig r;
+    unsigned sent = 0;
+    for (uint8_t type : {2, 5}) {
+        for (unsigned lost = 0; lost < 15; ++lost) {
+            r.dhcp(type == 2 ? 1 : 3);
+            TEST_ASSERT_EQUAL(0, r.out().size());
+            r.now += 500;
+            ++sent;
+        }
+        r.dhcp(type == 2 ? 1 : 3);
+        TEST_ASSERT_TRUE(r.in(reply(type, kAddress)));
+    }
+    TEST_ASSERT_EQUAL(30, sent);
+    TEST_ASSERT_EQUAL(42, r.out().size());  // on to the probes
+    TEST_ASSERT_EQUAL(dialup::LeaseState::Waiting, r.lease.state());
+}
+inline void test_lease_keeps_telling_the_router_where_the_address_is() {
+    Rig r;
+    r.bind(3600, kServer);
+    r.now += 28000;
+    TEST_ASSERT_EQUAL(0, r.out().size());
+    for (unsigned i = 0; i < 3; ++i) {
+        r.now += 30000;
+        r.toldRouter(kServer);
+        TEST_ASSERT_EQUAL(0, r.out().size());
+    }
+    // Not a router the address can reach, or nobody else: nothing to tell.
+    for (uint32_t router : {0x0a000101u, kStationIp, kAddress}) {
+        Rig none;
+        none.dhcp(1);
+        none.in(reply(2, kAddress));
+        none.dhcp(3);
+        none.in(reply(5, kAddress, 3600, kXid, kMade, router));
+        for (unsigned i = 0; i < 5; ++i, none.now += 1000)
+            none.out();
+        TEST_ASSERT_EQUAL(dialup::LeaseState::Bound, none.lease.state());
+        none.now += 60000;
+        TEST_ASSERT_EQUAL(0, none.out().size());
+    }
 }
 inline void test_lease_answers_arp_for_its_address_only() {
     Rig r;
@@ -208,10 +267,19 @@ inline void test_lease_renews_and_ends_when_it_runs_out() {
     r.now += 1799000;
     TEST_ASSERT_EQUAL(0, r.out().size());
     unsigned tries = 0;
-    for (; r.lease.state() == dialup::LeaseState::Bound && tries < 100; r.now += 60000)
+    for (; r.lease.state() == dialup::LeaseState::Bound && tries < 1000; r.now += 50)
         tries += !r.out().empty();
     TEST_ASSERT_EQUAL(dialup::LeaseState::Failed, r.lease.state());
-    TEST_ASSERT_TRUE(tries >= 6 && tries <= 8);
+    TEST_ASSERT_TRUE(tries >= 120 && tries <= 128);
+
+    Rig day;  // a long lease: once a minute is enough
+    day.bind(86400);
+    day.now = 43201000;
+    day.dhcp(3);
+    day.now += 59000;
+    TEST_ASSERT_EQUAL(0, day.out().size());
+    day.now += 1000;
+    day.dhcp(3);
 
     Rig forever;
     forever.bind(0xffffffff);
@@ -228,10 +296,10 @@ inline void test_lease_renews_and_ends_when_it_runs_out() {
 }
 inline void test_lease_gives_up_without_a_usable_offer() {
     Rig silent;
-    for (unsigned i = 0; i < 6; ++i) {
+    for (unsigned i = 0; i < 40; ++i) {
         silent.dhcp(1);
         TEST_ASSERT_EQUAL(0, silent.out().size());
-        silent.now += 2500;
+        silent.now += 500;
     }
     TEST_ASSERT_EQUAL(0, silent.out().size());
     TEST_ASSERT_EQUAL(dialup::LeaseState::Failed, silent.lease.state());
@@ -288,6 +356,8 @@ inline void test_lease_is_released_once() {
 inline void runLanLeaseCases() {
     using namespace lease_cases;
     RUN_TEST(test_lease_gets_probes_and_announces_an_address);
+    RUN_TEST(test_lease_survives_a_network_that_loses_most_replies);
+    RUN_TEST(test_lease_keeps_telling_the_router_where_the_address_is);
     RUN_TEST(test_lease_answers_arp_for_its_address_only);
     RUN_TEST(test_lease_declines_an_address_in_use);
     RUN_TEST(test_lease_renews_and_ends_when_it_runs_out);
