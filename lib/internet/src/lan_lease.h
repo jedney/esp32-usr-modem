@@ -56,13 +56,14 @@ private:
     Step step_ = Step::Idle;
     uint8_t station_[6] = {}, mac_[6] = {}, askerMac_[6] = {};
     uint32_t stationIp_ = 0, mask_ = 0, xid_ = 0;
-    uint32_t address_ = 0, server_ = 0, askerIp_ = 0;
+    uint32_t address_ = 0, server_ = 0, router_ = 0, askerIp_ = 0;
     uint32_t leaseMs_ = 0;      // 0 = for ever
     uint32_t boundAt_ = 0;      // when the running lease was asked for
     uint32_t sentAt_ = 0;       // the last DISCOVER, REQUEST, probe or announcement
     uint32_t requestedAt_ = 0;  // the last REQUEST
+    uint32_t toldAt_ = 0;       // the last ARP request to the router
     uint8_t requests_ = 0;      // DISCOVERs and REQUESTs since start()
     uint8_t arps_ = 0;          // probes, then announcements, sent
-    bool due_ = false, answer_ = false, decline_ = false, renewing_ = false;
+    bool due_ = false, answer_ = false, decline_ = false, renewing_ = false, told_ = false;
 };
 }  // namespace dialup

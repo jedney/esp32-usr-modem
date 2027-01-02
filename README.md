@@ -701,7 +701,7 @@ For maintenance without opening the case, **Modem: network console** connects to
 | RS232 gives no `OK` | Check the port and 8N1 format, use uppercase `AT`, check the straight-through cable, module LV/HV sides, grounds and flow-control lines. Compare `AT*HWPINS` with your wiring. |
 | Serial text is corrupt or transfers stall | Reduce the baud rate, check cable mapping and RTS/CTS, then run serial Client Tests. |
 | `NO DIAL TONE` | Check Wi-Fi and the destination hostname; `AT*DNS=<host>` can check name resolution. |
-| `NO DIAL TONE` after `AT&L1D666` | The network gave no second address. Check that the DHCP server has free addresses and that client isolation, ARP inspection and DHCP protection are off for this Wi-Fi network. `AT&L0D666` uses NAT instead. |
+| `NO DIAL TONE` after `AT&L1D666` | The network gave no second address. Check that the DHCP server has free addresses and that client isolation, ARP inspection and DHCP protection are off for this Wi-Fi network. A weak Wi-Fi signal can also cause it: dial again, or move the modem closer to the access point. `AT&L0D666` uses NAT instead. |
 | `BUSY` or `NO ANSWER` | Check the remote host/port and whether the service accepts connections. Another active call or open configuration menu may also reserve the modem. |
 | Browser commands are unavailable | Finish the call, prompt, menu or test holding the modem; click the terminal to request access after a disconnect. |
 | Resets during loud audio | Check supply current, cable voltage drop and the 5 V branch to the amplifier; try lower volume. Use `AT*RESETINFO` to inspect the reset reason. |

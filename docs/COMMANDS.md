@@ -165,7 +165,7 @@ With the speaker on (`M1` or `M2`) an outgoing call plays: dial tone (`S6`), the
 
 `AT&L1D666` dials PPP and gives the computer an address of its own on the Wi-Fi network, instead of a private one behind the modem's NAT. Every port on the computer can then be reached from the network, with no port forwarding.
 
-- The modem leases the address from the network's DHCP server, under a made-up MAC address and the name `usr-modem-ppp`. It answers ARP for the address while the call is up and releases it at the end. `AT*INTERNET?` shows the address and the MAC address; reserve the MAC address in the DHCP server to get the same address on every call.
+- The modem leases the address from the network's DHCP server, under a made-up MAC address and the name `usr-modem-ppp`. It answers ARP for the address while the call is up and releases it at the end. `AT*INTERNET?` shows the address and the MAC address; reserve the MAC address in the DHCP server to get the same address on every call. With a weak Wi-Fi signal the address can take several seconds to arrive.
 - `&L` is a profile setting: it stays as set until `AT&L0`, `ATZ`, `AT&F` or a restart. `AT&L1&W` keeps it. It can also go in the computer's initialisation string, before a plain `ATD666`.
 - If the network gives no address within 20 seconds of dialling, the call ends with `NO DIAL TONE`. If the address is lost later, the call ends with `NO CARRIER`. `AT*INTERNET?` then shows `no network address`.
 - It is not a bridge: broadcasts and multicasts do not reach the computer, so network discovery does not find it. Connect to it by address.
