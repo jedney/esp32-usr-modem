@@ -5,6 +5,7 @@
 #include <vector>
 #define FAKES_STORE
 #include "../support/fakes.h"
+#include "call_status.h"
 #include "image_check.h"
 #include "upload_handshake.h"
 #include "web_policy.h"
@@ -459,8 +460,44 @@ void test_only_terminal_owner_can_request_hangup_and_ownership_survives() {
     TEST_ASSERT_TRUE(owner.open(2, true));
     TEST_ASSERT_FALSE(owner.takeHangup(2));
 }
+void test_login_page_call_status_holds_only_the_connected_call() {
+    CallStatus call;
+    call.mode = "telnet";
+    strcpy(call.number, "1");
+    strcpy(call.host, "bbs.example.com");
+    call.port = 23;
+    strcpy(call.ip, "192.0.2.7");
+    call.seconds = 754;
+    TEST_ASSERT_EQUAL_STRING("{\"online\":false}", callStatusJson(call).c_str());  // dialling
+    call.online = true;
+    TEST_ASSERT_EQUAL_STRING(
+        "{\"online\":true,\"incoming\":false,\"mode\":\"telnet\",\"dialled\":\"1 "
+        "(bbs.example.com)\",\"ip\":\"192.0.2.7\",\"seconds\":754}",
+        callStatusJson(call).c_str());
+    const auto shows = [&](const char *dialled) {
+        return callStatusJson(call).find(std::string("\"dialled\":\"") + dialled + "\"") !=
+               std::string::npos;
+    };
+    call.port = 2323;
+    TEST_ASSERT_TRUE(shows("1 (bbs.example.com:2323)"));
+    call.number[0] = 0;  // dialled by name
+    TEST_ASSERT_TRUE(shows("bbs.example.com:2323"));
+    call.port = 22;
+    TEST_ASSERT_TRUE(shows("bbs.example.com:22"));
+    call.mode = "ssh";
+    TEST_ASSERT_TRUE(shows("bbs.example.com"));
+    call.mode = "ppp";  // the number only: there is no host
+    strcpy(call.number, "666");
+    call.host[0] = 0;
+    TEST_ASSERT_TRUE(shows("666"));
+    call.incoming = true;  // nothing was dialled
+    TEST_ASSERT_TRUE(shows(""));
+    strcpy(call.ip, "\"<");
+    TEST_ASSERT_TRUE(callStatusJson(call).find("\"ip\":\"\\\"<\"") != std::string::npos);
+}
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_login_page_call_status_holds_only_the_connected_call);
     RUN_TEST(test_only_terminal_owner_can_request_hangup_and_ownership_survives);
     RUN_TEST(test_terminal_owner_requires_explicit_open);
     RUN_TEST(test_terminal_queue_limits_retain_the_remainder);

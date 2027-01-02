@@ -103,8 +103,10 @@ def login_preview(out: pathlib.Path, style: str) -> None:
     html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{style}</style>")
     html = html.replace('<link rel="stylesheet" href="menubar.css">',
                         f"<style>{(SRC / 'menubar.css').read_text(encoding='utf-8')}</style>")
+    status = data_url("text/javascript", (SRC / "status.js").read_bytes())
+    script = (SRC / "login.js").read_text(encoding="utf-8").replace("'./status.js'", f"'{status}'")
     html = html.replace('<script type="module" src="login.js"></script>',
-                        f'<script type="module">{(SRC / "login.js").read_text(encoding="utf-8")}</script>')
+                        f'<script type="module">{script}</script>')
     html = html.replace("<title>Log in · Web Terminal</title>", "<title>Log in · Web Terminal (preview)</title>")
     out.write_text(html, encoding="utf-8")
     print(f"Preview: {out} ({out.stat().st_size / 1024:.0f} KB). Login page only.")

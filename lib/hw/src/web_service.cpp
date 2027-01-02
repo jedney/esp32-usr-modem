@@ -433,7 +433,7 @@ esp_err_t WebService::serve(httpd_req_t *req) {
                                    {"/command-channel.js", "text/javascript", false},
                                    {"/style.css", "text/css", true},
                                    {"/app.js", "text/javascript", false},
-                                   {"/status.js", "text/javascript", false},
+                                   {"/status.js", "text/javascript", true},
                                    {"/demo.js", "text/javascript", false},
                                    {"/upload.js", "text/javascript", false},
                                    {"/upload_flow.js", "text/javascript", false},
@@ -447,6 +447,17 @@ esp_err_t WebService::serve(httpd_req_t *req) {
                                    {"/xterm.css", "text/css", false},
                                    {"/ibm-plex-mono-400.woff2", "font/woff2", true},
                                    {"/ibm-plex-mono-700.woff2", "font/woff2", true}};
+    if (path == "/api/call") {  // for the login page, so no session is needed
+        webinterface::CallStatus call;
+        {
+            Lock lock(mutex_);
+            call = call_;
+        }
+        const std::string body = webinterface::callStatusJson(call);
+        headers(req);
+        httpd_resp_set_type(req, "application/json");
+        return httpd_resp_send(req, body.c_str(), body.size());
+    }
     uint32_t serial;
     const webinterface::CookieResult cookie = session(req, serial, nullptr);
     const Asset *asset = nullptr;
@@ -985,6 +996,10 @@ void WebService::commandState(uint32_t id, const std::string &message) {
     if (c) {
         c->messages[6] = message;
     }
+}
+void WebService::setCallStatus(const webinterface::CallStatus &call) {
+    Lock lock(mutex_);
+    call_ = call;
 }
 void WebService::snapshot(unsigned type, const std::string &message, bool force) {
     Lock lock(mutex_);

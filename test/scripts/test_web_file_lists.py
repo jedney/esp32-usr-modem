@@ -129,4 +129,5 @@ def test_preview_modules_have_no_unresolved_relative_imports(tmp_path):
         assert not re.search(r"(?:from|import)\s*['\"]\./", source), name
     login = (tmp_path / "preview-login.html").read_text(encoding="utf-8")
     assert 'action="/api/login"' in login
+    assert "'./status.js'" not in login
     assert 'src="login.js"' not in login and 'href="style.css"' not in login

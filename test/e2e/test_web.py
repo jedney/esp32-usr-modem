@@ -250,7 +250,14 @@ def test_login_page_and_its_presentation_files_are_public(web):
     # Under no-referrer, browsers send "Origin: null" with the form, which the login refuses.
     require(headers.get("Referrer-Policy") == "same-origin", "Login page referrer policy")
     require(headers.get("Cache-Control") == "no-store", "Login page may be cached")
-    for path in ("/login.js", "/style.css", "/menubar.css", "/ibm-plex-mono-400.woff2", "/ibm-plex-mono-700.woff2"):
+    code, headers, body = web.request("/api/call", auth=False)
+    call = json.loads(body)
+    require(code == 200 and headers.get("Cache-Control") == "no-store", "Call status not public")
+    require(call == {"online": False} or call.keys() == {"online", "incoming", "mode", "dialled", "ip", "seconds"},
+            "The public call status holds other fields")
+    code, _, _ = web.request("/api/call", auth=False, headers={"Host": "attacker.invalid"})
+    require(code == 403, "Call status answered a foreign Host")
+    for path in ("/login.js", "/status.js", "/style.css", "/menubar.css", "/ibm-plex-mono-400.woff2", "/ibm-plex-mono-700.woff2"):
         require(web.request(path, auth=False)[0] == 200, "Login page asset not public")
     code, headers, _ = web.request("/login")
     require(code == 303 and headers.get("Location") == "/", "A logged-in browser was shown the login page")

@@ -1242,6 +1242,43 @@ const char *webCallState() {
     return state;
 }
 
+const char *callMode(calls::Kind kind) {
+    return kind == calls::Kind::Ppp    ? "ppp"
+           : kind == calls::Kind::Slip ? "slip"
+           : kind == calls::Kind::Raw  ? "raw"
+           : kind == calls::Kind::Ssh  ? "ssh"
+                                       : "telnet";
+}
+
+// For the login page, so also while no browser is logged in.
+void publishLoginCall() {
+    static uint32_t at = 0;
+    const uint32_t now = millis();
+    if (now - at < 250) {
+        return;
+    }
+    at = now;
+    webinterface::CallStatus call;
+    if (journal.active() && journal.session()) {
+        const auto &r = journal.current();
+        const bool internet = r.kind == calls::Kind::Ppp || r.kind == calls::Kind::Slip;
+        call.online = true;
+        call.incoming = r.incoming;
+        call.mode = callMode(r.kind);
+        call.seconds = journal.duration();
+        snprintf(call.number, sizeof call.number, "%s", r.number);
+        if (!internet) {
+            snprintf(call.host, sizeof call.host, "%s", r.host);
+            call.port = journal.port();
+            snprintf(call.ip, sizeof call.ip, "%s",
+                     r.incoming ? incomingSocket.peer() : tcpSocket.peer());
+        } else if (internetDialer->engine().ready()) {
+            netcfg::formatIp(internetDialer->options().peer, call.ip, sizeof call.ip);
+        }
+    }
+    webServer.setCallStatus(call);
+}
+
 // The call summary is rebuilt at most ten times a second, not on every loop pass.
 void publishCall(uint32_t now, bool force) {
     static uint32_t at = 0;
@@ -1254,12 +1291,8 @@ void publishCall(uint32_t now, bool force) {
     if (journal.active()) {
         const auto &r = journal.current();
         const bool internet = r.kind == calls::Kind::Ppp || r.kind == calls::Kind::Slip;
-        call += std::string(",\"mode\":\"") +
-                (internet                     ? (r.kind == calls::Kind::Ppp ? "ppp" : "slip")
-                 : r.kind == calls::Kind::Raw ? "raw"
-                 : r.kind == calls::Kind::Ssh ? "ssh"
-                                              : "telnet") +
-                "\",\"dir\":\"" + (r.incoming ? "in" : "out") +
+        call += std::string(",\"mode\":\"") + callMode(r.kind) + "\",\"dir\":\"" +
+                (r.incoming ? "in" : "out") +
                 "\",\"number\":" + webinterface::jsonString(r.number) +
                 ",\"host\":" + webinterface::jsonString(r.host) + ",\"ip\":" +
                 webinterface::jsonString(internet     ? ""
@@ -1286,9 +1319,10 @@ void publishCall(uint32_t now, bool force) {
     webServer.snapshot(3, call + "}");
 }
 
-// Nothing is built while no browser is connected. A browser that arrives
+// Only the login page's call is kept while no browser is connected. A browser that arrives
 // after none gets all four messages rebuilt in the same pass.
 void publishWebStatus() {
+    publishLoginCall();
     static uint32_t readyClient = 0;
     if (browserClient) {
         static uint32_t readyBytes = 0;

@@ -6,6 +6,7 @@
 #include <freertos/queue.h>
 #include <freertos/semphr.h>
 #include <string>
+#include "call_status.h"
 #include "console_log.h"
 #include "devicecfg.h"
 #include "session_policy.h"
@@ -41,6 +42,8 @@ public:
     // Command readiness follows all queued terminal output and has its own status slot.
     void commandState(uint32_t id, const std::string &message);
     void snapshot(unsigned type, const std::string &message, bool force = false);
+    // The call the login page shows (GET /api/call, no login needed).
+    void setCallStatus(const webinterface::CallStatus &call);
     void pump();
     // Upload hand-shake, modem loop side (see webinterface::UploadHandshake).
     bool takeUploadRequest(uint32_t &client);
@@ -127,6 +130,7 @@ private:
     uint32_t nextId_ = 1, nextPump_ = 0;
     std::string snapshots_[4];
     uint32_t revision_[4] = {};
+    webinterface::CallStatus call_;         // under mutex_
     webinterface::UploadHandshake upload_;  // under mutex_
 };
 }  // namespace hw
