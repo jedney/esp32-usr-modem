@@ -94,7 +94,8 @@ void InternetNetwork::process() {
         if (online_) {
             // This modem owns the only NAPT interface. Disabling it destroys the
             // table and timer, so the next call cannot inherit old translations.
-            ip_napt_enable_no(interface_.num, 0);
+            if (!options_.lan)
+                ip_napt_enable_no(interface_.num, 0);
             netif_set_link_down(&interface_);
             netif_set_down(&interface_);
             netif_remove(&interface_);
@@ -107,7 +108,12 @@ void InternetNetwork::process() {
         return;
     }
     if (!online_) {
-        ip4_addr_t local{lwip_htonl(options_.local)}, mask{lwip_htonl(0xfffffffcu)}, gateway{0};
+        // With AT&L1 the peer is on the Wi-Fi network's own subnet. This is then a host
+        // route to it (lwIP matches a point-to-point interface's gateway), found before
+        // the Wi-Fi interface's subnet because the newest interface comes first.
+        ip4_addr_t local{lwip_htonl(options_.local)},
+            mask{options_.lan ? 0xffffffffu : lwip_htonl(0xfffffffcu)},
+            gateway{options_.lan ? lwip_htonl(options_.peer) : 0};
         memset(&interface_, 0, sizeof interface_);
         if (!netif_add(&interface_, &local, &mask, &gateway, this, init, ip4_input)) {
             failed_ = true;
@@ -116,7 +122,8 @@ void InternetNetwork::process() {
         }
         netif_set_up(&interface_);
         netif_set_link_up(&interface_);
-        ip_napt_enable_no(interface_.num, 1);
+        if (!options_.lan)
+            ip_napt_enable_no(interface_.num, 1);
         online_ = true;
     }
     Packet packet;

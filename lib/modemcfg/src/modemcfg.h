@@ -63,7 +63,12 @@ bool settingAllows(Setting s, unsigned value);
 
 // S3 (carriage return), S4 (line feed) and S5 (backspace) are 0-127, and S3 is never a
 // printable character (0x20-0x7E): otherwise every such character would end a line.
+// S55 holds &L: 0 or 1.
+constexpr unsigned kLanRegister = 55;
 constexpr bool sRegisterAllowed(unsigned reg, unsigned value) {
+    if (reg == kLanRegister) {
+        return value <= 1;
+    }
     if (reg < 3 || reg > 5) {
         return true;
     }
@@ -84,6 +89,12 @@ struct Profile {
 
     uint8_t get(Setting x) const { return v[x]; }
 };
+
+// &L1: PPP gives the computer an address from the Wi-Fi network instead of NAT. It is kept in
+// an S-register the Sportster does not use, which every saved profile already has.
+inline bool lanDialup(const Profile &p) {
+    return p.s[kLanRegister] == 1;
+}
 
 bool operator==(const Profile &a, const Profile &b);
 inline bool operator!=(const Profile &a, const Profile &b) {

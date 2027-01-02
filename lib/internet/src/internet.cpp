@@ -28,10 +28,10 @@ void put32(uint8_t *p, uint32_t n) {
 }
 }  // namespace
 const char *reasonName(Reason reason) {
-    static const char *const names[] = {"none",          "local hang-up", "peer termination",
-                                        "timeout",       "network lost",  "invalid settings",
-                                        "queue overflow"};
-    return unsigned(reason) < 7 ? names[unsigned(reason)] : "unknown";
+    static const char *const names[] = {"none",           "local hang-up",     "peer termination",
+                                        "timeout",        "network lost",      "invalid settings",
+                                        "queue overflow", "no network address"};
+    return unsigned(reason) < 8 ? names[unsigned(reason)] : "unknown";
 }
 uint16_t fcs16(const uint8_t *data, size_t length, uint16_t crc) {
     while (length--) {

@@ -57,6 +57,7 @@ Factory values are for `&F1`, the power-on default.
 | `&H` | Transmit flow control: 0 none, 1 CTS, 2 XON/XOFF, 3 both | 1 |
 | `&I` | Receive software flow control: 0 off, 1 or 2 XON/XOFF (2 removes them), 5 compatibility | 0 |
 | `&K` | Data compression (stored for compatibility; data is never changed) | 1 |
+| `&L` | PPP address: 0 private behind NAT, 1 an address of the computer's own from the Wi-Fi network. See [PPP on your own network](#ppp-on-your-own-network). Also `S55` | 0 |
 | `&M` | Error control: 0, 4 or 5 (stored for compatibility) | 4 |
 | `&N` | Line speed: 0 highest (56000), 1-38 fixed (table below). Sets the reported CONNECT speed and, with `&B0`, the RS232 speed | 8 (14400) |
 | `&P` | Pulse ratio: 0 US, 1 UK | 1 |
@@ -90,6 +91,7 @@ If no `&N` was typed since `&F`, CONNECT reports the speed of the selected model
 | S12 | `+++` guard time, fiftieths of a second | 50 |
 | S22 / S23 | XON / XOFF character | 17 / 19 |
 | S25 | DTR drop filter, hundredths of a second | 5 |
+| S55 | PPP address, the same setting as `&L`; 0 or 1 | 0 |
 
 ### Stored numbers and templates
 
@@ -121,7 +123,7 @@ If no `&N` was typed since `&F`, CONNECT reports the speed of the selected model
 
 - `BUSY`: the remote host refused the connection.
 - `NO ANSWER`: no connection within `S7` seconds. `S7` counts only the wait for the network connection; once it is open, the handshake sound is not cut short.
-- `NO DIAL TONE`: no Wi-Fi, or the host name could not be looked up.
+- `NO DIAL TONE`: no Wi-Fi, the host name could not be looked up, or the network gave no address for PPP with `&L1`.
 - `NO CARRIER`: the call ended, a key was pressed while dialling, or a sound file is missing. It also follows when the other end vanishes without hanging up: the modem sends TCP keepalive probes (idle 60 s, then 6 probes 10 s apart), so a dead peer ends the call after about 2 minutes. This applies to outgoing and incoming calls.
 
 ### Incoming calls
@@ -159,6 +161,18 @@ With the speaker on (`M1` or `M2`) an outgoing call plays: dial tone (`S6`), the
 - The session is one terminal: type `ansi`, the session's window size (updated when it changes), 8-bit clean. `+++` and `ATH` work as on any call. When the shell ends or the server disconnects, the modem gives `NO CARRIER`.
 - Algorithms offered: key exchange `curve25519-sha256`, `ecdh-sha2-nistp256` (with strict key exchange); ciphers `aes128-gcm@openssh.com`, `aes256-gcm@openssh.com`, `aes128-ctr`, `aes256-ctr`; MACs `hmac-sha2-256-etm@openssh.com`, `hmac-sha2-256`; no compression. Any host key type is accepted, because the key is not checked. Servers that only offer older algorithms (Diffie-Hellman groups, SHA-1, CBC ciphers) or only ChaCha20 cannot be reached.
 
+### PPP on your own network
+
+`AT&L1D666` dials PPP and gives the computer an address of its own on the Wi-Fi network, instead of a private one behind the modem's NAT. Every port on the computer can then be reached from the network, with no port forwarding.
+
+- The modem leases the address from the network's DHCP server, under a made-up MAC address and the name `usr-modem-ppp`. It answers ARP for the address while the call is up and releases it at the end. `AT*INTERNET?` shows the address and the MAC address; reserve the MAC address in the DHCP server to get the same address on every call. With a weak Wi-Fi signal the address can take several seconds to arrive.
+- `&L` is a profile setting: it stays as set until `AT&L0`, `ATZ`, `AT&F` or a restart. `AT&L1&W` keeps it. It can also go in the computer's initialisation string, before a plain `ATD666`.
+- If the network gives no address within 20 seconds of dialling, the call ends with `NO DIAL TONE`. If the address is lost later, the call ends with `NO CARRIER`. `AT*INTERNET?` then shows `no network address`.
+- It is not a bridge: broadcasts and multicasts do not reach the computer, so network discovery does not find it. Connect to it by address.
+- The network's access point must let one Wi-Fi client use two addresses. Client isolation, ARP inspection and some DHCP protection prevent that.
+- The computer has no protection from the network while the call is up. Anything it serves can be reached.
+- SLIP cannot tell the computer its address, so SLIP calls always use NAT.
+
 ## Project commands (`AT*`)
 
 "Saved" means stored at once and kept after a restart, `ATZ` and `AT&F`; `AT*FACTORY` resets it. "This boot" means it lasts until the next restart.
@@ -180,8 +194,8 @@ With the speaker on (`M1` or `M2`) an outgoing call plays: dial tone (`S6`), the
 | `AT*DIAL=<number\|host:port>` | Dial like `ATDT` on the requesting session, including the browser terminal |
 | `AT*DIALTEST <string>` | Show how a dial string is understood, without dialling |
 | `AT*TESTCALL[=<seconds>]` | Test call to a built-in echo, to try `+++`, `ATO`, `ATH`, DTR, DCD and flow control. With seconds (1-3600), the far end hangs up after that long |
-| `AT*INTERNET[?]` | Internet (PPP/SLIP) state, addresses, DNS, counters and last end reason |
-| `AT*INTERNET=IP,<local>,<peer>` | Private address pair for PPP/SLIP (default 10.64.64.1 and 10.64.64.2). Saved |
+| `AT*INTERNET[?]` | Internet (PPP/SLIP) state, addresses, DNS, counters and last end reason. With `&L1` also the computer's address on the network and the MAC address to use for a DHCP reservation |
+| `AT*INTERNET=IP,<local>,<peer>` | Private address pair for PPP/SLIP (default 10.64.64.1 and 10.64.64.2). With `&L1` only the modem's is used. Saved |
 | `AT*INTERNET=DNS,<AUTO\|ip>` | DNS given to the computer: AUTO uses the Wi-Fi DNS. Saved |
 | `AT*INTERNET=HANGUP` | End an Internet call from the other local port |
 

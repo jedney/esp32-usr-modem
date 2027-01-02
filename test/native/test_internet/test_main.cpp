@@ -13,6 +13,8 @@
 #include "internet_dialer.h"
 #include "session.h"
 
+#include "lan_lease_cases.h"
+
 using Bytes = std::vector<uint8_t>;
 void setUp() {}
 void tearDown() {}
@@ -371,23 +373,45 @@ public:
         return false;
     }
 };
+uint32_t clockMs = 100;
 uint32_t now() {
-    return 100;
+    return clockMs;
 }
+class Lan : public dialup::LanAddress {
+public:
+    dialup::LeaseState lease = dialup::LeaseState::Idle;
+    unsigned begins = 0, ends = 0;
+    void begin() override {
+        ++begins;
+        lease = dialup::LeaseState::Waiting;
+    }
+    void end() override {
+        ++ends;
+        lease = dialup::LeaseState::Idle;
+    }
+    dialup::LeaseState state() const override { return lease; }
+    uint32_t address() const override { return 0xc0a80177; }
+    void mac(uint8_t out[6]) const override {
+        const uint8_t mac[6] = {0x26, 0x0a, 0xc4, 1, 2, 3};
+        memcpy(out, mac, 6);
+    }
+};
 struct DialFixture {
     Memory memory, savedNet, savedInternet;
     Radio radio;
     netcfg::Net net{savedNet, radio};
     dialup::Settings settings{savedInternet};
     Network network;
+    Lan lan;
     Sound sound;
     Fallback fallback;
     atcmd::Modem modem{memory, nullptr, 0};
     Sink sink;
     hostport::CallSlot slot;
     hostport::Session session{modem, sink, 115200, slot};
-    dialup::Dialer dialer{modem, settings, net, slot, network, sound, now, fallback};
+    dialup::Dialer dialer{modem, settings, net, slot, network, lan, sound, now, fallback};
     DialFixture() {
+        clockMs = 100;
         modem.begin();
         session.port().execute("M0&D2&C1");
         session.setDialer(&dialer);
@@ -417,6 +441,89 @@ void test_reserved_dial_aliases_ownership_and_management_hangup() {
         TEST_ASSERT_FALSE(f.slot.busy());
         TEST_ASSERT_FALSE(f.dialer.active());
     }
+}
+void test_lan_mode_waits_for_a_lease_and_gives_it_to_the_computer() {
+    DialFixture f;
+    f.session.port().execute("&L1D666");
+    TEST_ASSERT_TRUE(f.dialer.active());
+    TEST_ASSERT_FALSE(f.session.callUp());
+    TEST_ASSERT_EQUAL(1, f.lan.begins);
+    f.dialer.poll();
+    TEST_ASSERT_FALSE(f.session.callUp());
+    f.lan.lease = dialup::LeaseState::Bound;
+    f.dialer.poll();
+    TEST_ASSERT_TRUE(f.session.callUp());
+    TEST_ASSERT_EQUAL_HEX32(0xc0a80177, f.dialer.options().peer);
+    // The engine offers the leased address, and the network gets it without NAT.
+    auto &engine = f.dialer.engine();
+    auto request = drain(engine).at(0);
+    request.erase(request.begin(), request.begin() + 4);
+    request[0] = 2;
+    feed(engine, 0xc021, request);
+    feed(engine, 0xc021, control(1, 44, {}));
+    drain(engine);
+    feed(engine, 0x8021, control(1, 45, {3, 6, 0, 0, 0, 0}));
+    const Bytes nak = control(3, 45, {3, 6, 192, 168, 1, 0x77});
+    auto reply = drain(engine).at(0);
+    TEST_ASSERT_EQUAL_MEMORY(nak.data(), reply.data() + 4, nak.size());
+    f.sink.text.clear();
+    f.dialer.command(f.session.port(), "?");
+    TEST_ASSERT_NOT_EQUAL(std::string::npos, f.sink.text.find("computer=192.168.1.119"));
+    TEST_ASSERT_NOT_EQUAL(std::string::npos, f.sink.text.find("26:0A:C4:01:02:03"));
+    // Losing the address ends the call and releases it.
+    f.lan.lease = dialup::LeaseState::Failed;
+    f.dialer.poll();
+    f.session.tick(101, true);
+    f.dialer.poll();
+    TEST_ASSERT_FALSE(f.session.callUp());
+    TEST_ASSERT_FALSE(f.dialer.active());
+    TEST_ASSERT_EQUAL(1, f.lan.ends);
+    TEST_ASSERT_EQUAL(dialup::Reason::Address, engine.reason());
+}
+void test_lan_mode_without_a_lease_gives_no_dial_tone() {
+    for (bool refused : {true, false}) {
+        DialFixture f;
+        f.session.port().execute("&L1D666");
+        if (refused)
+            f.lan.lease = dialup::LeaseState::Failed;
+        else
+            clockMs += 20000;
+        f.dialer.poll();
+        TEST_ASSERT_FALSE(f.dialer.active());
+        TEST_ASSERT_FALSE(f.slot.busy());
+        TEST_ASSERT_NOT_EQUAL(std::string::npos, f.sink.text.find("NO DIAL TONE"));
+        TEST_ASSERT_EQUAL(dialup::Reason::Address, f.dialer.engine().reason());
+        TEST_ASSERT_EQUAL(1, f.lan.ends);
+    }
+}
+void test_lan_mode_is_for_ppp_and_lasts_until_changed() {
+    DialFixture f;
+    f.session.port().execute("&L1D667");
+    TEST_ASSERT_TRUE(f.session.callUp());  // SLIP stays behind NAT
+    TEST_ASSERT_EQUAL(0, f.lan.begins);
+    TEST_ASSERT_EQUAL_HEX32(0x0a404002, f.dialer.options().peer);
+    f.dialer.hangUp();
+    f.session.tick(101, true);
+    f.dialer.poll();
+    f.session.port().execute("D666");
+    TEST_ASSERT_EQUAL(1, f.lan.begins);
+    f.dialer.hangUp();
+    f.session.port().execute("&L0D666");
+    TEST_ASSERT_TRUE(f.session.callUp());
+    TEST_ASSERT_EQUAL(1, f.lan.begins);
+}
+void test_lan_options_are_for_a_call_and_never_saved() {
+    dialup::Options options{0x0a404001, 0xc0a80177, 0x08080808, true};
+    TEST_ASSERT_TRUE(dialup::validOptions(options));
+    Memory memory;
+    dialup::Settings settings(memory);
+    TEST_ASSERT_FALSE(settings.save(options));
+    options.peer = 0;
+    TEST_ASSERT_FALSE(dialup::validOptions(options));
+    options.peer = 0xe0000001;
+    TEST_ASSERT_FALSE(dialup::validOptions(options));
+    options = {0x0a404001, 0xc0a80177, 0x08080808, false};
+    TEST_ASSERT_FALSE(dialup::validOptions(options));
 }
 void test_internet_settings_commands_and_network_failure_cleanup() {
     DialFixture f;
@@ -729,6 +836,11 @@ int main() {
     RUN_TEST(test_ppp_renegotiation_gets_a_fresh_deadline_and_can_reconnect);
     RUN_TEST(test_uart_input_buffer_retains_ppp_tail_until_reply_queue_drains);
 
+    runLanLeaseCases();
+    RUN_TEST(test_lan_mode_waits_for_a_lease_and_gives_it_to_the_computer);
+    RUN_TEST(test_lan_mode_without_a_lease_gives_no_dial_tone);
+    RUN_TEST(test_lan_mode_is_for_ppp_and_lasts_until_changed);
+    RUN_TEST(test_lan_options_are_for_a_call_and_never_saved);
     RUN_TEST(test_settings_crc_defaults_and_rollback);
     RUN_TEST(test_settings_reject_bad_pairs_and_overlap);
     RUN_TEST(test_rfc_fcs_and_binary_packet);

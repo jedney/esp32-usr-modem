@@ -126,11 +126,11 @@ class Peer:
         raise AssertionError('PPP did not finish LCP/IPCP (traffic omitted)')
 
 
-def dial(ser, number):
+def dial(ser, number, timeout=10):
     ser.reset_input_buffer()
     ser.write(('ATDT' + number + '\r').encode())
     received = bytearray()
-    deadline = time.monotonic() + 10
+    deadline = time.monotonic() + timeout
     # Read one byte at a time: never discard PPP bytes following CONNECT.
     while time.monotonic() < deadline:
         received.extend(ser.read(1))
@@ -269,6 +269,30 @@ def test_internet_actual_udp_nat_binary_integrity_and_rts_pause(ports, request, 
         assert not int.from_bytes(udp[6:8], 'big') or checksum(pseudo + udp) == 0
         assert udp[8:] == payload
         assert sources and sources[-1] == modem_ip
+
+
+def test_ppp_with_an_address_from_the_network(ports):
+    """AT&L1: the PC reaches the PPP peer at its own address on the network, without NAT."""
+    console, host = ports
+    modem_ip = re.search(r'IP ([0-9.]+)', '\n'.join(console.command('AT*STATUS'))).group(1)
+    host.command('AT&L1')
+    dial(host.ser, '666', timeout=30)
+    peer = Peer(host.ser)
+    peer.negotiate()
+    assert peer.local not in (modem_ip, '10.64.64.2')
+    assert f'computer={peer.local}' in '\n'.join(console.command('AT*INTERNET?'))
+    listener = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    with listener:
+        listener.settimeout(5)
+        listener.connect((peer.local, 7))  # unsolicited: NAT would drop it
+        listener.send(b'hello')
+        packet = ip_response(peer, 17)
+        ihl = (packet[0] & 15) * 4
+        assert packet[16:20] == socket.inet_aton(peer.local)
+        assert packet[ihl + 8:] == b'hello'
+        source, port = socket.inet_ntoa(packet[12:16]), int.from_bytes(packet[ihl:ihl + 2], 'big')
+        peer.send(0x21, udp_packet(peer.local, source, 7, port, b'world'))
+        assert listener.recv(64) == b'world'
 
 
 def test_ppp_negotiation_timeout_releases_host(ports):

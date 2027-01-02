@@ -11,6 +11,18 @@ Every change that is pushed bumps `VERSION` and adds an entry here (`python scri
 
 ## [Unreleased]
 
+## [3.2] - 2027-01-02
+
+### Added
+
+- `AT&L1`: PPP gives the computer its own address on the Wi-Fi network instead of a private one behind NAT, so other devices can connect to it on any port. Dial with `AT&L1D666`. The modem leases the address by DHCP, answers ARP for it and releases it when the call ends. `AT&L0` (NAT) stays the default.
+- "PPP address" under Settings > Wi-Fi in the configuration screen and the browser, and in the profile settings.
+- `AT*INTERNET?` shows where the PPP address comes from and, with `&L1`, the computer's address and the MAC address for a DHCP reservation.
+
+### Changed
+
+- S55 holds `&L` and accepts only 0 or 1.
+
 ## [3.1] - 2026-12-29
 
 ### Added

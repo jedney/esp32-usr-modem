@@ -2121,13 +2121,22 @@ export default [
       },
       {
         "id": "S55",
-        "friendly": "Compatibility register S55",
-        "help": "Set this modem compatibility register. Save a profile to keep the change.",
-        "type": "int",
-        "min": 0,
-        "max": 255,
-        "unit": "register value",
-        "template": "*SETTING=S55={value}",
+        "friendly": "PPP address",
+        "help": "Choose where the computer's address comes from in a PPP internet call. Save a profile to keep the change.",
+        "type": "enum",
+        "values": [
+          {
+            "value": "0",
+            "label": "Private, behind NAT",
+            "description": "The modem gives the computer a private address and shares its own with NAT."
+          },
+          {
+            "value": "1",
+            "label": "From this network",
+            "description": "The computer gets its own address from the Wi-Fi network's DHCP server, and the network can reach it."
+          }
+        ],
+        "template": "*SETTING=&L{value}",
         "readOnly": false
       },
       {
@@ -3257,6 +3266,31 @@ export default [
     ],
     "id": "wifi-clock.internet-dial",
     "key": "L",
+    "available": true
+  },
+  {
+    "screen": "Wifi",
+    "command": "*SETTING=&L",
+    "help": "Choose where the computer's address comes from in a PPP internet call: private behind the modem, or one of its own on this network. Save a profile to keep the change.",
+    "target": "Wifi",
+    "input": true,
+    "friendly": "PPP address",
+    "type": "enum",
+    "template": "*SETTING=&L{value}",
+    "values": [
+      {
+        "value": "0",
+        "label": "Private, behind NAT",
+        "description": "The modem gives the computer a private address and shares its own with NAT."
+      },
+      {
+        "value": "1",
+        "label": "From this network",
+        "description": "The computer gets its own address from the Wi-Fi network's DHCP server, and the network can reach it."
+      }
+    ],
+    "id": "wifi-clock.internet-ppp-address",
+    "key": "M",
     "available": true
   },
   {

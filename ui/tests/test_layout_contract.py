@@ -41,8 +41,8 @@ class HandoffContract(unittest.TestCase):
         roots=menu['main_menu']; items=walk(roots)
         self.assertEqual([n['label'] for n in roots], ['Status','Phone Book','Call History','Settings','Help'])
         self.assertEqual([n['key'] for n in roots], list('ABCDE'))
-        self.assertEqual(len(items),96)
-        self.assertEqual(len(set(n['id'] for n in items)),96)
+        self.assertEqual(len(items),97)
+        self.assertEqual(len(set(n['id'] for n in items)),97)
         self.assertEqual([n['label'] for n in roots[3]['items']], ['General Settings','Sounds','Wi-Fi','Clock','Updates','Reset','Export Configuration'])
         self.assertEqual([n['label'] for n in roots[4]['items']], ['About','GitHub','Command Reference','Diagnostics'])
     def test_disabled_version(self):

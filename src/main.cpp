@@ -39,6 +39,7 @@
 #include "input_buffer.h"
 #include "internet_dialer.h"
 #include "internet_network.h"
+#include "lan_address.h"
 #include "modemcfg.h"
 #include "net_commands.h"
 #include "net_console.h"
@@ -136,6 +137,7 @@ clienttest::Settings clientSettings(clientStore);
 hw::NvsStore internetStore("internet", "cfg");
 dialup::Settings internetSettings(internetStore);
 hw::InternetNetwork internetNetwork;
+hw::LanAddress lanAddress;
 dialup::Dialer *internetDialer = nullptr;
 webinterface::Settings webSettings(webStore);
 hw::WebService webServer(device, consoleout::log());
@@ -1268,8 +1270,8 @@ void publishCall(uint32_t now, bool force) {
                 std::to_string(journal.session() ? journal.session()->reportedSpeed() : 0);
         if (internet) {
             char local[16], peer[16];
-            netcfg::formatIp(internetSettings.get().local, local, sizeof local);
-            netcfg::formatIp(internetSettings.get().peer, peer, sizeof peer);
+            netcfg::formatIp(internetDialer->options().local, local, sizeof local);
+            netcfg::formatIp(internetDialer->options().peer, peer, sizeof peer);
             call += std::string(",\"ready\":") +
                     (internetDialer->engine().ready() ? "true" : "false") +
                     ",\"local\":" + webinterface::jsonString(local) +
@@ -1570,7 +1572,7 @@ void createCallServices() {
     configDialer->setBrowser(browserSession, browserMenu);
     browserSession->setDialer(configDialer);
     internetDialer = new dialup::Dialer(*modem, internetSettings, net, callSlot, internetNetwork,
-                                        callAudio, msNow, *configDialer);
+                                        lanAddress, callAudio, msNow, *configDialer);
     internetDialer->setObserver(&journal);
     console->setDialer(internetDialer);
     rs232::session().setDialer(internetDialer);
@@ -1684,6 +1686,7 @@ void loop() {
     }
     const uint32_t now = millis();
     internetNetwork.poll();
+    lanAddress.poll(now);
     pollNetConsole();
     pollBrowser();
     if (webServer.uploading()) {

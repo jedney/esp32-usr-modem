@@ -16,7 +16,7 @@ The finished modem provides:
 
 - Outgoing Telnet and raw TCP connections, and basic SSH for hobby use only, with a 64-entry phonebook.
 - Incoming Telnet calls, manual answering and auto-answer.
-- PPP and SLIP Internet access for computers with a suitable TCP/IP stack.
+- PPP and SLIP Internet access for computers with a suitable TCP/IP stack, with an option to give a PPP computer its own address on your network.
 - A USB modem port and a browser interface for configuration and BBS calls.
 - Seven front-panel lights, a volume knob, a speaker and recorded modem handshakes.
 - Selectable Sportster identities: 14.4k, 28.8k, 33.6k and 56k.
@@ -545,6 +545,8 @@ Create these three entries in MiamiDX, then save the settings and choose **Onlin
 
 ![MiamiDX hardware and modem settings on TheA1200](screenshots/TheA1200%20Miami.jpeg)
 
+To reach the Amiga from other devices on your network, for FTP for example, change the **dial prefix** from `ATD` to `AT&L1D`. MiamiDX then gets an address of its own on your network; see [Give the computer its own address](#give-the-computer-its-own-address).
+
 [Use PPP or SLIP for Internet access](#use-ppp-or-slip-for-internet-access) explains how the modem's Internet connection works.
 
 ## 10. Make your first call
@@ -610,6 +612,22 @@ For **SLIP**, use **`667`** (`ATDT667`) and configure addresses manually: client
 Let the client's PPP driver negotiate after `CONNECT`; typing in a terminal instead will not start an Internet session. Hang up through the client's disconnect action, by dropping DTR with `&D2`, or with `AT*INTERNET=HANGUP` from another local modem port.
 
 The implementation supports IPv4, a 1500-byte serial MTU, no fragmented packets and no header compression. The computer's own browser and TLS support still determine which websites it can use. Modern-stack interoperability tests are included; client setup screens depend on the stack you choose.
+
+#### Give the computer its own address
+
+Normally the computer is hidden behind the modem: it can connect out, but nothing on your network can connect to it. To give it an address of its own on your network, dial PPP with:
+
+```text
+AT&L1D666
+```
+
+The modem asks your router for a second address and passes it to the computer. While the call is up, other devices can connect to the computer at that address, on any port. `AT*INTERNET?` on another modem port shows the address, and the MAC address to reserve in your router if you want it to stay the same.
+
+- `&L1` stays on for later calls until you use `AT&L0`, `ATZ`, `AT&F` or restart the modem. `AT&L1&W` saves it. In the configuration screen and the browser it is **Settings → Wi-Fi → PPP address**.
+- Connect by address. Broadcasts are not passed on, so the computer does not appear in network browsing.
+- Anything the computer serves is open to your network during the call. Old systems have little protection, so use this only on a network you trust.
+
+The [command reference](docs/COMMANDS.md#ppp-on-your-own-network) has the details and limits.
 
 ## 11. Finish the case and learn the controls
 
@@ -683,6 +701,7 @@ For maintenance without opening the case, **Modem: network console** connects to
 | RS232 gives no `OK` | Check the port and 8N1 format, use uppercase `AT`, check the straight-through cable, module LV/HV sides, grounds and flow-control lines. Compare `AT*HWPINS` with your wiring. |
 | Serial text is corrupt or transfers stall | Reduce the baud rate, check cable mapping and RTS/CTS, then run serial Client Tests. |
 | `NO DIAL TONE` | Check Wi-Fi and the destination hostname; `AT*DNS=<host>` can check name resolution. |
+| `NO DIAL TONE` after `AT&L1D666` | The network gave no second address. Check that the DHCP server has free addresses and that client isolation, ARP inspection and DHCP protection are off for this Wi-Fi network. A weak Wi-Fi signal can also cause it: dial again, or move the modem closer to the access point. `AT&L0D666` uses NAT instead. |
 | `BUSY` or `NO ANSWER` | Check the remote host/port and whether the service accepts connections. Another active call or open configuration menu may also reserve the modem. |
 | Browser commands are unavailable | Finish the call, prompt, menu or test holding the modem; click the terminal to request access after a disconnect. |
 | Resets during loud audio | Check supply current, cable voltage drop and the 5 V branch to the amplifier; try lower volume. Use `AT*RESETINFO` to inspect the reset reason. |

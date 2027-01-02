@@ -225,6 +225,11 @@ export default {
               "id": "wifi-clock.internet-dial",
               "label": "Dial Internet PPP / SLIP",
               "key": "L"
+            },
+            {
+              "id": "wifi-clock.internet-ppp-address",
+              "label": "PPP address (NAT or this network)",
+              "key": "M"
             }
           ]
         },

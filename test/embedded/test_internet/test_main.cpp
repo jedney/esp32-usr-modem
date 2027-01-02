@@ -2,6 +2,7 @@
 #include <WiFi.h>
 #include <unity.h>
 #include "internet_network.h"
+#include "lan_address.h"
 #include "nvs_store.h"
 #include "wifi_radio.h"
 
@@ -52,6 +53,33 @@ void test_real_netif_nat_lifecycle_and_repeated_cleanup() {
     // Two four-packet queues are allocated once, then reused by every call.
     TEST_ASSERT_GREATER_THAN(before - 20000, ESP.getFreeHeap());
 }
+void test_lan_address_is_leased_and_released() {
+    if (!wifi.up()) {
+        TEST_IGNORE_MESSAGE("No Wi-Fi network");
+    }
+    hw::LanAddress lan;
+    for (unsigned i = 0; i < 2; ++i) {
+        lan.begin();
+        uint32_t start = millis();
+        while (lan.state() == dialup::LeaseState::Waiting && millis() - start < 20000) {
+            lan.poll(millis());
+            delay(5);
+        }
+        TEST_ASSERT_EQUAL(dialup::LeaseState::Bound, lan.state());
+        const uint32_t station = lwip_ntohl(uint32_t(WiFi.localIP()));
+        const uint32_t mask = lwip_ntohl(uint32_t(WiFi.subnetMask()));
+        TEST_ASSERT_NOT_EQUAL(station, lan.address());
+        TEST_ASSERT_EQUAL_HEX32(station & mask, lan.address() & mask);
+        lan.end();
+        start = millis();
+        while (!lan.idle() && millis() - start < 2000) {
+            lan.poll(millis());
+            delay(5);
+        }
+        TEST_ASSERT_TRUE(lan.idle());
+        TEST_ASSERT_TRUE(WiFi.status() == WL_CONNECTED);
+    }
+}
 void test_internet_nvs_roundtrip_uses_scratch_namespace() {
     hw::NvsStore store("test_internet", "cfg");
     dialup::Settings first(store);
@@ -66,6 +94,7 @@ void setup() {
     UNITY_BEGIN();
     RUN_TEST(test_source_built_sdk_preserves_board_memory);
     RUN_TEST(test_real_netif_nat_lifecycle_and_repeated_cleanup);
+    RUN_TEST(test_lan_address_is_leased_and_released);
     RUN_TEST(test_internet_nvs_roundtrip_uses_scratch_namespace);
     UNITY_END();
 }

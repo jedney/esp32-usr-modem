@@ -16,7 +16,7 @@
 namespace dialup {
 constexpr size_t kMtu = 1500;
 enum class Protocol : uint8_t { Ppp, Slip };
-enum class Reason : uint8_t { None, Local, Peer, Timeout, Network, Invalid, Overflow };
+enum class Reason : uint8_t { None, Local, Peer, Timeout, Network, Invalid, Overflow, Address };
 const char *reasonName(Reason reason);
 class Network {
 public:
