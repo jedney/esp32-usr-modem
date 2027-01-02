@@ -165,7 +165,7 @@ atcmd::Reply Commands::setting(atcmd::Port &p, const char *args) {
     // Only modem/profile commands are accepted by this wrapper. Network,
     // password, call and destructive handlers retain their own entry points.
     const char *allowed = "BEFLMQVXPTSYZ&";
-    if (!strchr(allowed, *args) || (*args == '&' && !strchr("ABCDGHIKMNPRSTUYWZF", args[1]))) {
+    if (!strchr(allowed, *args) || (*args == '&' && !strchr("ABCDGHIKLMNPRSTUYWZF", args[1]))) {
         return Reply::kError;
     }
     if (!oneSetting(args)) {  // one command only: "E0DT555" must not dial
@@ -249,6 +249,7 @@ atcmd::Reply Commands::reference(atcmd::Port &p, const char *args) {
     p.line("B E F L M Q V X; P/T dial mode; S0-S63=value or ? (S1 live ring count)");
     p.line("&F0-2 factory active; &W0-1 save; Y0-4 power-on; Z0-5 reset; &V profiles");
     p.line("&Z0-3=number saved dial; &A &B &C &D &G &H &I &K &M &N &P &R &S &T &U &Y");
+    p.line("&L0 PPP behind NAT, &L1 PPP with an address from the network: AT&L1D666");
     atcmd::showStarHelp(p);
     return atcmd::Reply::kOk;
 }

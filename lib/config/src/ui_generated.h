@@ -2,7 +2,7 @@
 #pragma once
 // clang-format off
 namespace config {
-constexpr uint32_t kBindingsFingerprint = 1538264975u;
+constexpr uint32_t kBindingsFingerprint = 2337179532u;
 constexpr UiValue kCommandMetadata_3_fields_3_values[] = {
     {"TELNET", "Telnet", "Negotiate terminal settings with the server."},
     {"RAW", "Raw TCP", "Send the bytes without Telnet negotiation."},
@@ -286,6 +286,10 @@ constexpr UiValue kCommandMetadata_10_fields_28_values[] = {
     {"31", "Character code 31", "Use this non-printing character to end commands."},
     {"127", "Character code 127", "Use this non-printing character to end commands."},
 };
+constexpr UiValue kCommandMetadata_10_fields_80_values[] = {
+    {"0", "Private, behind NAT", "The modem gives the computer a private address and shares its own with NAT."},
+    {"1", "From this network", "The computer gets its own address from the Wi-Fi network's DHCP server, and the network can reach it."},
+};
 constexpr UiMetadata kCommandMetadata_10_fields[] = {
     {"B", "Answer sequence", "Choose answer sequence for the active profile. Save a profile to keep the change.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_10_fields_0_values, 2, "*SETTING=B{value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"E", "Command echo", "Choose command echo for the active profile. Save a profile to keep the change.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_10_fields_1_values, 2, "*SETTING=E{value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
@@ -367,7 +371,7 @@ constexpr UiMetadata kCommandMetadata_10_fields[] = {
     {"S52", "Compatibility register S52", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S52={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
     {"S53", "Compatibility register S53", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S53={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
     {"S54", "Compatibility register S54", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S54={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
-    {"S55", "Compatibility register S55", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S55={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
+    {"S55", "PPP address", "Choose where the computer's address comes from in a PPP internet call. Save a profile to keep the change.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_10_fields_80_values, 2, "*SETTING=&L{value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"S56", "Compatibility register S56", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S56={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
     {"S57", "Compatibility register S57", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S57={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
     {"S58", "Compatibility register S58", "Set this modem compatibility register. Save a profile to keep the change.", UiType::Int, "register value", 0, 255, -1, -1, "", nullptr, 0, "*SETTING=S58={value}", nullptr, 0, nullptr, 0, false, false, false, "register value", 1},
@@ -531,7 +535,11 @@ constexpr UiValue kCommandMetadata_39_values[] = {
     {"666", "PPP internet", "Start a PPP internet connection."},
     {"667", "SLIP internet", "Start a SLIP internet connection."},
 };
-constexpr UiValue kCommandMetadata_42_values[] = {
+constexpr UiValue kCommandMetadata_40_values[] = {
+    {"0", "Private, behind NAT", "The modem gives the computer a private address and shares its own with NAT."},
+    {"1", "From this network", "The computer gets its own address from the Wi-Fi network's DHCP server, and the network can reach it."},
+};
+constexpr UiValue kCommandMetadata_43_values[] = {
     {"Pacific/Auckland", "Auckland", "Use the clock and daylight saving rules for Pacific/Auckland."},
     {"Pacific/Chatham", "Chatham", "Use the clock and daylight saving rules for Pacific/Chatham."},
     {"Australia/Sydney", "Sydney", "Use the clock and daylight saving rules for Australia/Sydney."},
@@ -549,26 +557,26 @@ constexpr UiValue kCommandMetadata_42_values[] = {
     {"Pacific/Honolulu", "Honolulu", "Use the clock and daylight saving rules for Pacific/Honolulu."},
     {"UTC", "UTC", "Use the clock and daylight saving rules for UTC."},
 };
-constexpr UiValue kCommandMetadata_47_values[] = {
+constexpr UiValue kCommandMetadata_48_values[] = {
     {"ALWAYS", "Always available", "Keep the wireless update listener available."},
     {"DEMAND", "Only when requested", "Open wireless updates only on request."},
     {"ON", "Open for ten minutes", "Allow wireless updates for ten minutes."},
     {"OFF", "Close update window", "Close the current wireless update window."},
 };
-constexpr UiValue kCommandMetadata_49_values[] = {
-    {"ON", "On", "Enable this feature."},
-    {"OFF", "Off", "Disable this feature."},
-};
 constexpr UiValue kCommandMetadata_50_values[] = {
     {"ON", "On", "Enable this feature."},
     {"OFF", "Off", "Disable this feature."},
 };
-constexpr UiValue kCommandMetadata_61_values[] = {
+constexpr UiValue kCommandMetadata_51_values[] = {
+    {"ON", "On", "Enable this feature."},
+    {"OFF", "Off", "Disable this feature."},
+};
+constexpr UiValue kCommandMetadata_62_values[] = {
     {"0", "Off", "Do not record diagnostic events."},
     {"1", "Normal", "Record connection and service events."},
     {"2", "Detailed", "Record additional diagnostic detail."},
 };
-constexpr UiValue kCommandMetadata_69_values[] = {
+constexpr UiValue kCommandMetadata_70_values[] = {
     {"AA", "Auto answer", "Light the auto-answer indicator."},
     {"CD", "Carrier", "Light the carrier indicator."},
     {"RD", "Receive data", "Light the received-data indicator."},
@@ -582,76 +590,76 @@ constexpr UiValue kCommandMetadata_69_values[] = {
     {"CHASE", "Chase", "Sweep backwards and forwards through the lights."},
     {"WALK", "Walk", "Step through the lights."},
 };
-constexpr UiValue kCommandMetadata_70_values[] = {
+constexpr UiValue kCommandMetadata_71_values[] = {
     {"AUTO", "Automatic", "Let the modem control the amplifier."},
     {"ON", "On", "Enable this feature."},
     {"OFF", "Off", "Disable this feature."},
 };
-constexpr UiMetadata kCommandMetadata_71_fields[] = {
-    {"percent", "Test volume", "Zero is silent and one hundred is full volume.", UiType::Int, "percent", 0, 100, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "percent", 1},
-};
-constexpr UiMetadata kCommandMetadata_71_variants_0_fields[] = {
-    {"percent", "Test volume", "Zero is silent and one hundred is full volume.", UiType::Int, "percent", 0, 100, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "percent", 1},
-};
-constexpr UiMetadata kCommandMetadata_71_variants[] = {
-    {"level", "Fixed volume", "Set the test volume as a percentage.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL={percent}", kCommandMetadata_71_variants_0_fields, 1, nullptr, 0, false, false, false, "", 1},
-    {"pot", "Volume knob", "Follow the physical volume knob.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL=POT", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-};
 constexpr UiMetadata kCommandMetadata_72_fields[] = {
-    {"hz", "Frequency", "Choose a tone below the speaker sample limit.", UiType::Int, "hertz", 20, 7000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "hertz", 1},
-    {"ms", "Duration", "Choose how long to play the tone.", UiType::Int, "milliseconds", 10, 60000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, true, false, false, "milliseconds", 1},
+    {"percent", "Test volume", "Zero is silent and one hundred is full volume.", UiType::Int, "percent", 0, 100, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "percent", 1},
 };
 constexpr UiMetadata kCommandMetadata_72_variants_0_fields[] = {
+    {"percent", "Test volume", "Zero is silent and one hundred is full volume.", UiType::Int, "percent", 0, 100, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "percent", 1},
+};
+constexpr UiMetadata kCommandMetadata_72_variants[] = {
+    {"level", "Fixed volume", "Set the test volume as a percentage.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL={percent}", kCommandMetadata_72_variants_0_fields, 1, nullptr, 0, false, false, false, "", 1},
+    {"pot", "Volume knob", "Follow the physical volume knob.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL=POT", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+};
+constexpr UiMetadata kCommandMetadata_73_fields[] = {
     {"hz", "Frequency", "Choose a tone below the speaker sample limit.", UiType::Int, "hertz", 20, 7000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "hertz", 1},
     {"ms", "Duration", "Choose how long to play the tone.", UiType::Int, "milliseconds", 10, 60000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, true, false, false, "milliseconds", 1},
 };
-constexpr UiValue kCommandMetadata_72_variants_1_fields_0_values[] = {
+constexpr UiMetadata kCommandMetadata_73_variants_0_fields[] = {
+    {"hz", "Frequency", "Choose a tone below the speaker sample limit.", UiType::Int, "hertz", 20, 7000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "hertz", 1},
+    {"ms", "Duration", "Choose how long to play the tone.", UiType::Int, "milliseconds", 10, 60000, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, true, false, false, "milliseconds", 1},
+};
+constexpr UiValue kCommandMetadata_73_variants_1_fields_0_values[] = {
     {"DIAL", "Dial tone", "Play a UK dial tone."},
     {"BUSY", "Busy tone", "Play a UK busy tone."},
     {"RING", "Ringback", "Play a UK ringback tone."},
     {"SWEEP", "Frequency sweep", "Sweep from 200 to 4000 hertz."},
 };
-constexpr UiMetadata kCommandMetadata_72_variants_1_fields[] = {
-    {"value", "Tone", "Choose a telephone tone or sweep.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_72_variants_1_fields_0_values, 4, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+constexpr UiMetadata kCommandMetadata_73_variants_1_fields[] = {
+    {"value", "Tone", "Choose a telephone tone or sweep.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_73_variants_1_fields_0_values, 4, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
 };
-constexpr UiMetadata kCommandMetadata_72_variants[] = {
-    {"frequency", "Fixed frequency", "Play a test tone for the chosen duration.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={hz},{ms}", kCommandMetadata_72_variants_0_fields, 2, nullptr, 0, false, false, false, "", 1},
-    {"tone", "Telephone tone", "Play a familiar telephone tone or sweep.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={value}", kCommandMetadata_72_variants_1_fields, 1, nullptr, 0, false, false, false, "", 1},
+constexpr UiMetadata kCommandMetadata_73_variants[] = {
+    {"frequency", "Fixed frequency", "Play a test tone for the chosen duration.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={hz},{ms}", kCommandMetadata_73_variants_0_fields, 2, nullptr, 0, false, false, false, "", 1},
+    {"tone", "Telephone tone", "Play a familiar telephone tone or sweep.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={value}", kCommandMetadata_73_variants_1_fields, 1, nullptr, 0, false, false, false, "", 1},
 };
-constexpr UiValue kCommandMetadata_79_fields_0_values[] = {
+constexpr UiValue kCommandMetadata_80_fields_0_values[] = {
     {"DCD", "Carrier detect", "Drive the carrier detect line."},
     {"RI", "Ring indicator", "Drive the ring indicator line."},
     {"CTS", "Clear to send", "Drive the clear-to-send line."},
 };
-constexpr UiValue kCommandMetadata_79_fields_1_values[] = {
+constexpr UiValue kCommandMetadata_80_fields_1_values[] = {
     {"ON", "On", "Enable this feature."},
     {"OFF", "Off", "Disable this feature."},
 };
-constexpr UiMetadata kCommandMetadata_79_fields[] = {
-    {"signal", "Output signal", "Choose the output to drive.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_79_fields_0_values, 3, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"state", "Signal state", "Choose whether to assert the output.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_79_fields_1_values, 2, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+constexpr UiMetadata kCommandMetadata_80_fields[] = {
+    {"signal", "Output signal", "Choose the output to drive.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_80_fields_0_values, 3, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"state", "Signal state", "Choose whether to assert the output.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_80_fields_1_values, 2, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
 };
-constexpr UiValue kCommandMetadata_81_values[] = {
+constexpr UiValue kCommandMetadata_82_values[] = {
     {"ANSI", "ANSI colour", "Check ANSI colour rendering."},
     {"PC", "PC characters", "Check PC line drawing."},
     {"PLAIN", "Plain text", "Check plain text."},
     {"LATIN1", "Latin-1", "Check accented characters."},
 };
-constexpr UiValue kCommandMetadata_93_fields_0_values[] = {
+constexpr UiValue kCommandMetadata_94_fields_0_values[] = {
     {"ANSI", "ANSI", "Use ANSI colours."},
     {"CP437", "PC characters", "Use PC line drawing."},
     {"PLAIN", "Plain text", "Use ASCII text."},
     {"LATIN1", "Latin-1", "Use Latin-1 characters."},
 };
-constexpr UiValue kCommandMetadata_93_fields_3_values[] = {
+constexpr UiValue kCommandMetadata_94_fields_3_values[] = {
     {"8", "Backspace", "Use character code 8."},
     {"127", "Delete", "Use character code 127."},
 };
-constexpr UiMetadata kCommandMetadata_93_fields[] = {
-    {"charset", "Character set", "Choose the terminal character set.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_93_fields_0_values, 4, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+constexpr UiMetadata kCommandMetadata_94_fields[] = {
+    {"charset", "Character set", "Choose the terminal character set.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_94_fields_0_values, 4, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"columns", "Columns", "Enter the terminal width.", UiType::Int, "columns", 1, 9999, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "columns", 1},
     {"rows", "Rows", "Enter the terminal height.", UiType::Int, "rows", 1, 9999, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "rows", 1},
-    {"backspace", "Backspace key", "Choose the code sent by the backspace key.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_93_fields_3_values, 2, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"backspace", "Backspace key", "Choose the code sent by the backspace key.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_94_fields_3_values, 2, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
 };
 constexpr UiMetadata kCommandMetadata[] = {
     {"status", "Status", "Show the call, front lights, network and serial connection.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*STATUS", nullptr, 0, nullptr, 0, false, false, false, "", 1},
@@ -694,17 +702,18 @@ constexpr UiMetadata kCommandMetadata[] = {
     {"wifi-clock.internet-status", "Internet dial-up status", "Show the dial-up internet connection and address settings. Drop DTR or use the other local port to hang up.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*INTERNET?", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"wifi-clock.internet-settings", "Dial-up internet addresses", "Choose private addresses for dial-up internet or its name server. The two addresses must be the usable hosts of the same private /30 subnet.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*INTERNET=IP,{local},{peer}", kCommandMetadata_38_fields, 2, kCommandMetadata_38_variants, 3, false, false, false, "", 1},
     {"wifi-clock.internet-dial", "Connect to dial-up internet", "Start a dial-up internet connection using PPP or SLIP. The computer needs a TCP/IP stack; the browser starts it on RS232.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_39_values, 2, "*DIAL={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"wifi-clock.internet-ppp-address", "PPP address", "Choose where the computer's address comes from in a PPP internet call: private behind the modem, or one of its own on this network. Save a profile to keep the change.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_40_values, 2, "*SETTING=&L{value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"clock", "Clock", "Set the modem clock, time zone and time server.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"wifi-clock.time", "Time", "Show the local time after the clock has synchronised with a time server.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TIME", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"wifi-clock.time-zone", "Time zone", "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", UiType::Enum, "characters", -1, -1, -1, 63, "", kCommandMetadata_42_values, 16, "*TZ={value}", nullptr, 0, nullptr, 0, false, true, false, "characters", 1},
+    {"wifi-clock.time-zone", "Time zone", "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", UiType::Enum, "characters", -1, -1, -1, 63, "", kCommandMetadata_43_values, 16, "*TZ={value}", nullptr, 0, nullptr, 0, false, true, false, "characters", 1},
     {"wifi-clock.ntp-server", "Time server", "Choose a time server using letters, digits, hyphens and dots. Do not start with a dot or hyphen, end with a dot, or leave an empty name part.", UiType::String, "characters", -1, -1, 1, 63, "(?![.-])(?!.*\\.\\.)(?!.*\\.$)[A-Za-z0-9.-]+", nullptr, 0, "*NTP={value}", nullptr, 0, nullptr, 0, false, false, false, "characters", 1},
     {"updates-reset", "Updates", "Manage software updates, the device password and resets.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"updates-reset.firmware-version", "Firmware version", "Show the firmware version and build information.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*VER", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"updates-reset.ota-status", "Wireless update status", "Show the wireless update policy and remaining update window.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*OTA?", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"updates-reset.ota-policy-window", "Allow wireless updates", "Choose when wireless updates are allowed. Leave the menu before uploading.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_47_values, 4, "*OTA={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"updates-reset.ota-policy-window", "Allow wireless updates", "Choose when wireless updates are allowed. Leave the menu before uploading.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_48_values, 4, "*OTA={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"updates-reset.change-device-password", "Change device password", "Choose a device password of 8 to 32 printable characters. This is saved immediately.", UiType::Secret, "characters", -1, -1, 8, 32, "[\\x20-\\x7e]{8,32}", nullptr, 0, "*PASS={value}", nullptr, 0, nullptr, 0, false, false, false, "characters", 1},
-    {"updates-reset.web-interface", "Web interface", "Turn the browser interface on or off. Turning it off closes browser sessions.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_49_values, 2, "*WEB={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"updates-reset.network-console", "Network console", "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_50_values, 2, "*NETCONSOLE={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"updates-reset.web-interface", "Web interface", "Turn the browser interface on or off. Turning it off closes browser sessions.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_50_values, 2, "*WEB={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"updates-reset.network-console", "Network console", "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", UiType::Bool, "", -1, -1, -1, -1, "", kCommandMetadata_51_values, 2, "*NETCONSOLE={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"reset", "Reset", "Restart the modem or restore factory settings.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"updates-reset.restart", "Restart", "Restart the device after confirmation. This closes the menu.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*RESTART", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"updates-reset.factory-reset", "Factory reset", "Erase all settings and passwords after confirmation. This closes the menu.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*FACTORY", nullptr, 0, nullptr, 0, false, false, false, "", 1},
@@ -715,7 +724,7 @@ constexpr UiMetadata kCommandMetadata[] = {
     {"command-reference", "Command Reference", "Show the standard modem commands and the device commands.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*REFERENCE", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"debug", "Diagnostics", "View diagnostic events and restart information.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"debug.view-log", "View log", "Show recent diagnostic events. Passwords and call data are never recorded.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*LOG", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"debug.verbosity", "Diagnostic detail", "Choose how much diagnostic detail to keep until restart.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_61_values, 3, "*LOG={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"debug.verbosity", "Diagnostic detail", "Choose how much diagnostic detail to keep until restart.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_62_values, 3, "*LOG={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"debug.clear-debug-log", "Clear debug log", "Clear the diagnostic events held in memory.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*LOG=CLEAR", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"debug.reset-crash-information", "Restart and crash information", "Show the saved restart reason and any available crash information.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*RESETINFO", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests", "Hardware Tests", "Check the lights, speaker and serial electronics.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
@@ -723,19 +732,19 @@ constexpr UiMetadata kCommandMetadata[] = {
     {"hardware-tests.pin-map", "Pin map", "Show which processor pins connect to each part.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWPINS", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests.board-information", "Board information", "Show the processor, memory, firmware and file storage information.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWINFO", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests.files", "Files", "List the files stored on the device.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWFILES", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"hardware-tests.leds", "Indicator lights", "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_69_values, 12, "*HWLED={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"hardware-tests.amplifier", "Speaker amplifier", "Choose automatic speaker control or force the amplifier on or off.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_70_values, 3, "*HWAMP={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"hardware-tests.test-volume", "Test volume", "Set the hardware test volume or use the physical volume knob.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL={percent}", kCommandMetadata_71_fields, 1, kCommandMetadata_71_variants, 2, false, false, false, "", 1},
-    {"hardware-tests.tone-sweep", "Test tone or frequency sweep", "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={hz},{ms}", kCommandMetadata_72_fields, 2, kCommandMetadata_72_variants, 2, false, false, false, "", 1},
+    {"hardware-tests.leds", "Indicator lights", "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_70_values, 12, "*HWLED={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"hardware-tests.amplifier", "Speaker amplifier", "Choose automatic speaker control or force the amplifier on or off.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_71_values, 3, "*HWAMP={value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"hardware-tests.test-volume", "Test volume", "Set the hardware test volume or use the physical volume knob.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWVOL={percent}", kCommandMetadata_72_fields, 1, kCommandMetadata_72_variants, 2, false, false, false, "", 1},
+    {"hardware-tests.tone-sweep", "Test tone or frequency sweep", "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWTONE={hz},{ms}", kCommandMetadata_73_fields, 2, kCommandMetadata_73_variants, 2, false, false, false, "", 1},
     {"hardware-tests.dtmf", "Touch-tone digits", "Play touch-tone digits, star, hash or the letters A to D. Press any key to stop.", UiType::String, "characters", -1, -1, -1, 120, "[0-9A-Da-d*#]*", nullptr, 0, "*HWDTMF={value}", nullptr, 0, nullptr, 0, false, false, false, "characters", 1},
     {"hardware-tests.pulse", "Pulse-dial digits", "Play UK pulse-dial clicks for digits zero to nine. Press any key to stop.", UiType::String, "characters", -1, -1, -1, 119, "[0-9]*", nullptr, 0, "*HWPULSE={value}", nullptr, 0, nullptr, 0, false, false, false, "characters", 1},
     {"hardware-tests.potentiometer", "Volume knob readings", "Show live readings from the volume knob. Press any key to stop.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWPOT", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests.rs232-lines", "RS232 control lines", "Check the RS232 control lines. Use the maintenance console because this takes over RS232.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWLINES", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests.loopback", "Serial loopback test", "Run the serial loopback tests. Use the maintenance console because this takes over RS232.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWLOOP=ALL", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"hardware-tests.bridge", "Serial port bridge", "Bridge the maintenance console to RS232. This takes over the RS232 port.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*HWBRIDGE", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"hardware-tests.output-signal", "Set an RS232 output", "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWSIG={signal},{state}", kCommandMetadata_79_fields, 2, nullptr, 0, false, false, false, "", 1},
+    {"hardware-tests.output-signal", "Set an RS232 output", "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*HWSIG={signal},{state}", kCommandMetadata_80_fields, 2, nullptr, 0, false, false, false, "", 1},
     {"client-tests", "Client Tests", "Check a serial terminal using the maintenance console or modem port. These tests cannot run in the browser.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"client-tests.display", "Display patterns", "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_81_values, 4, "*TEST {value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
+    {"client-tests.display", "Display patterns", "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", UiType::Enum, "", -1, -1, -1, -1, "", kCommandMetadata_82_values, 4, "*TEST {value}", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"client-tests.size", "Measure screen", "Measure the serial terminal size, with a ruler or manual entry if needed.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST SIZE", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"client-tests.keys", "Keyboard codes", "Show the keys sent by the serial terminal. Press Ctrl-] to finish.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST KEYS", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"client-tests.id", "Terminal identification", "Ask the serial terminal to identify itself and show its replies.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST ID", nullptr, 0, nullptr, 0, false, false, false, "", 1},
@@ -747,7 +756,7 @@ constexpr UiMetadata kCommandMetadata[] = {
     {"client-tests.format", "Serial format", "Show the configured serial speed and format.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST FORMAT", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"client-tests.transfer", "File transfers", "Test a serial file transfer using XMODEM, YMODEM or ZMODEM.", UiType::String, "characters", -1, -1, -1, 113, "", nullptr, 0, "*TEST TRANSFER={value}", nullptr, 0, nullptr, 0, false, false, false, "characters", 1},
     {"client-tests.summary", "Results summary", "Show the serial terminal findings, saved settings and last transfer.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST SUMMARY", nullptr, 0, nullptr, 0, false, false, false, "", 1},
-    {"client-tests.edit", "Edit terminal settings", "Enter the character set, screen size and backspace key for this serial port.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST SET={charset},{columns},{rows},{backspace}", kCommandMetadata_93_fields, 4, nullptr, 0, false, false, false, "", 1},
+    {"client-tests.edit", "Edit terminal settings", "Enter the character set, screen size and backspace key for this serial port.", UiType::String, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST SET={charset},{columns},{rows},{backspace}", kCommandMetadata_94_fields, 4, nullptr, 0, false, false, false, "", 1},
     {"client-tests.apply", "Save terminal settings", "Confirm in the terminal to save the findings for this serial port.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST APPLY", nullptr, 0, nullptr, 0, false, false, false, "", 1},
     {"client-tests.reset", "Reset terminal settings", "Confirm in the terminal to restore default settings for this serial port.", UiType::Action, "", -1, -1, -1, -1, "", nullptr, 0, "*TEST RESET", nullptr, 0, nullptr, 0, false, false, false, "", 1},
 };
@@ -792,62 +801,63 @@ constexpr Action kActions[] = {
     {Screen::Wifi, "Internet dial-up status", "*INTERNET?", "Show the dial-up internet connection and address settings. Drop DTR or use the other local port to hang up.", Screen::Wifi, false, false, false, false, "wifi-clock.internet-status", 'J', true, "Show the dial-up internet connection and address settings. Drop DTR or use the other local port to hang up.", &kCommandMetadata[37]},
     {Screen::Wifi, "Internet addresses / DNS", "*INTERNET=", "Choose private addresses for dial-up internet or its name server. The two addresses must be the usable hosts of the same private /30 subnet.", Screen::Wifi, true, false, false, false, "wifi-clock.internet-settings", 'K', true, "Choose private addresses for dial-up internet or its name server. The two addresses must be the usable hosts of the same private /30 subnet.", &kCommandMetadata[38]},
     {Screen::Wifi, "Dial Internet PPP / SLIP", "*DIAL=", "Start a dial-up internet connection using PPP or SLIP. The computer needs a TCP/IP stack; the browser starts it on RS232.", Screen::Wifi, true, false, false, true, "wifi-clock.internet-dial", 'L', true, "Start a dial-up internet connection using PPP or SLIP. The computer needs a TCP/IP stack; the browser starts it on RS232.", &kCommandMetadata[39]},
-    {Screen::Options, "Clock", "", "Set the modem clock, time zone and time server.", Screen::Clock, false, false, false, false, "clock", 'D', true, "Set the modem clock, time zone and time server.", &kCommandMetadata[40]},
-    {Screen::Clock, "Time", "*TIME", "Show the local time after the clock has synchronised with a time server.", Screen::Clock, false, false, false, false, "wifi-clock.time", 'A', true, "Show the local time after the clock has synchronised with a time server.", &kCommandMetadata[41]},
-    {Screen::Clock, "Time zone", "*TZ=", "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", Screen::Clock, true, false, false, false, "wifi-clock.time-zone", 'B', true, "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", &kCommandMetadata[42]},
-    {Screen::Clock, "NTP server", "*NTP=", "Choose a time server using letters, digits, hyphens and dots. Do not start with a dot or hyphen, end with a dot, or leave an empty name part.", Screen::Clock, true, false, false, false, "wifi-clock.ntp-server", 'C', true, "Choose a time server using letters, digits, hyphens and dots. Do not start with a dot or hyphen, end with a dot, or leave an empty name part.", &kCommandMetadata[43]},
-    {Screen::Options, "Updates", "", "Manage software updates, the device password and resets.", Screen::Updates, false, false, false, false, "updates-reset", 'E', true, "Manage firmware, password, restart and reset", &kCommandMetadata[44]},
-    {Screen::Updates, "Firmware version", "*VER", "Show the firmware version and build information.", Screen::Updates, false, false, false, false, "updates-reset.firmware-version", 'A', true, "Show the firmware version and build information.", &kCommandMetadata[45]},
-    {Screen::Updates, "OTA status", "*OTA?", "Show the wireless update policy and remaining update window.", Screen::Updates, false, false, false, false, "updates-reset.ota-status", 'B', true, "Show the wireless update policy and remaining update window.", &kCommandMetadata[46]},
-    {Screen::Updates, "OTA policy / window", "*OTA=", "Choose when wireless updates are allowed. Leave the menu before uploading.", Screen::Updates, true, false, false, false, "updates-reset.ota-policy-window", 'C', true, "Choose when wireless updates are allowed. Leave the menu before uploading.", &kCommandMetadata[47]},
-    {Screen::Updates, "Change device password", "*PASS=", "Choose a device password of 8 to 32 printable characters. This is saved immediately.", Screen::Updates, true, true, false, false, "updates-reset.change-device-password", 'D', true, "Choose a device password of 8 to 32 printable characters. This is saved immediately.", &kCommandMetadata[48]},
-    {Screen::Updates, "Web interface", "*WEB=", "Turn the browser interface on or off. Turning it off closes browser sessions.", Screen::Updates, true, false, false, false, "updates-reset.web-interface", 'E', true, "Turn the browser interface on or off. Turning it off closes browser sessions.", &kCommandMetadata[49]},
-    {Screen::Updates, "Network console", "*NETCONSOLE=", "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", Screen::Updates, true, false, false, false, "updates-reset.network-console", 'F', true, "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", &kCommandMetadata[50]},
-    {Screen::Options, "Reset", "", "Restart the modem or restore factory settings.", Screen::Reset, false, false, false, false, "reset", 'F', true, "Restart the modem or restore factory settings.", &kCommandMetadata[51]},
-    {Screen::Reset, "Restart", "*RESTART", "Restart the device after confirmation. This closes the menu.", Screen::Reset, false, false, false, true, "updates-reset.restart", 'A', true, "Restart the device after confirmation. This closes the menu.", &kCommandMetadata[52]},
-    {Screen::Reset, "Factory reset", "*FACTORY", "Erase all settings and passwords after confirmation. This closes the menu.", Screen::Reset, false, false, false, true, "updates-reset.factory-reset", 'B', true, "Erase all settings and passwords after confirmation. This closes the menu.", &kCommandMetadata[53]},
-    {Screen::Options, "Export Configuration", "*EXPORT", "Show commands that restore your settings. Passwords are left out.", Screen::Options, false, false, false, false, "export-configuration", 'G', true, "Export modem configuration safely", &kCommandMetadata[54]},
-    {Screen::Main, "Help", "", "Find project information, commands and diagnostic tools.", Screen::Help, false, false, false, false, "help", 'E', true, "Find project information, commands and diagnostic tools.", &kCommandMetadata[55]},
-    {Screen::Help, "About", "*ABOUT", "Show the version, build information and software credits.", Screen::Help, false, false, false, false, "about", 'A', true, "Show version, device and project information", &kCommandMetadata[56]},
-    {Screen::Help, "GitHub", "*GITHUB", "Open the project repository for source, documentation, credits and licences.", Screen::Help, false, false, false, false, "github", 'B', true, "Open the project repository for source, documentation, credits and licences.", &kCommandMetadata[57]},
-    {Screen::Help, "Command Reference", "*REFERENCE", "Show the standard modem commands and the device commands.", Screen::Help, false, false, false, false, "command-reference", 'C', true, "Browse AT commands and usage examples", &kCommandMetadata[58]},
-    {Screen::Help, "Diagnostics", "", "View diagnostic events and restart information.", Screen::Debug, false, false, false, false, "debug", 'D', true, "View diagnostic logs and reset/crash data", &kCommandMetadata[59]},
-    {Screen::Debug, "View log", "*LOG", "Show recent diagnostic events. Passwords and call data are never recorded.", Screen::Debug, false, false, false, false, "debug.view-log", 'A', true, "Show recent diagnostic events. Passwords and call data are never recorded.", &kCommandMetadata[60]},
-    {Screen::Debug, "Verbosity", "*LOG=", "Choose how much diagnostic detail to keep until restart.", Screen::Debug, true, false, false, false, "debug.verbosity", 'B', true, "Choose how much diagnostic detail to keep until restart.", &kCommandMetadata[61]},
-    {Screen::Debug, "Clear debug log", "*LOG=CLEAR", "Clear the diagnostic events held in memory.", Screen::Debug, false, false, false, false, "debug.clear-debug-log", 'C', true, "Clear the diagnostic events held in memory.", &kCommandMetadata[62]},
-    {Screen::Debug, "Reset / crash information", "*RESETINFO", "Show the saved restart reason and any available crash information.", Screen::Debug, false, false, false, false, "debug.reset-crash-information", 'D', true, "Show the saved restart reason and any available crash information.", &kCommandMetadata[63]},
-    {Screen::Debug, "Hardware Tests", "", "Check the lights, speaker and serial electronics.", Screen::Hardware, false, false, false, false, "hardware-tests", 'E', true, "Run guided and individual hardware tests", &kCommandMetadata[64]},
-    {Screen::Hardware, "Guided tests", "*HWTEST", "Walk through hardware checks. Serial line and loopback steps are skipped when using RS232.", Screen::Hardware, false, false, false, false, "hardware-tests.guided-tests", 'A', true, "Walk through hardware checks. Serial line and loopback steps are skipped when using RS232.", &kCommandMetadata[65]},
-    {Screen::Hardware, "Pin map", "*HWPINS", "Show which processor pins connect to each part.", Screen::Hardware, false, false, false, false, "hardware-tests.pin-map", 'B', true, "Show which processor pins connect to each part.", &kCommandMetadata[66]},
-    {Screen::Hardware, "Board information", "*HWINFO", "Show the processor, memory, firmware and file storage information.", Screen::Hardware, false, false, false, false, "hardware-tests.board-information", 'C', true, "Show the processor, memory, firmware and file storage information.", &kCommandMetadata[67]},
-    {Screen::Hardware, "Files", "*HWFILES", "List the files stored on the device.", Screen::Hardware, false, false, false, false, "hardware-tests.files", 'D', true, "List the files stored on the device.", &kCommandMetadata[68]},
-    {Screen::Hardware, "LEDs", "*HWLED=", "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", Screen::Hardware, true, false, false, false, "hardware-tests.leds", 'E', true, "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", &kCommandMetadata[69]},
-    {Screen::Hardware, "Amplifier", "*HWAMP=", "Choose automatic speaker control or force the amplifier on or off.", Screen::Hardware, true, false, false, false, "hardware-tests.amplifier", 'F', true, "Choose automatic speaker control or force the amplifier on or off.", &kCommandMetadata[70]},
-    {Screen::Hardware, "Test volume", "*HWVOL=", "Set the hardware test volume or use the physical volume knob.", Screen::Hardware, true, false, false, false, "hardware-tests.test-volume", 'G', true, "Set the hardware test volume or use the physical volume knob.", &kCommandMetadata[71]},
-    {Screen::Hardware, "Tone / sweep", "*HWTONE=", "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.tone-sweep", 'H', true, "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", &kCommandMetadata[72]},
-    {Screen::Hardware, "DTMF", "*HWDTMF=", "Play touch-tone digits, star, hash or the letters A to D. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.dtmf", 'I', true, "Play touch-tone digits, star, hash or the letters A to D. Press any key to stop.", &kCommandMetadata[73]},
-    {Screen::Hardware, "Pulse", "*HWPULSE=", "Play UK pulse-dial clicks for digits zero to nine. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.pulse", 'J', true, "Play UK pulse-dial clicks for digits zero to nine. Press any key to stop.", &kCommandMetadata[74]},
-    {Screen::Hardware, "Potentiometer", "*HWPOT", "Show live readings from the volume knob. Press any key to stop.", Screen::Hardware, false, false, false, false, "hardware-tests.potentiometer", 'K', true, "Show live readings from the volume knob. Press any key to stop.", &kCommandMetadata[75]},
-    {Screen::Hardware, "RS232 lines", "*HWLINES", "Check the RS232 control lines. Use the maintenance console because this takes over RS232.", Screen::Hardware, false, false, true, false, "hardware-tests.rs232-lines", 'L', true, "Check the RS232 control lines. Use the maintenance console because this takes over RS232.", &kCommandMetadata[76]},
-    {Screen::Hardware, "Loopback", "*HWLOOP=ALL", "Run the serial loopback tests. Use the maintenance console because this takes over RS232.", Screen::Hardware, false, false, true, false, "hardware-tests.loopback", 'M', true, "Run the serial loopback tests. Use the maintenance console because this takes over RS232.", &kCommandMetadata[77]},
-    {Screen::Hardware, "Bridge", "*HWBRIDGE", "Bridge the maintenance console to RS232. This takes over the RS232 port.", Screen::Hardware, false, false, true, false, "hardware-tests.bridge", 'N', true, "Bridge the maintenance console to RS232. This takes over the RS232 port.", &kCommandMetadata[78]},
-    {Screen::Hardware, "Output signal", "*HWSIG=", "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", Screen::Hardware, true, false, true, false, "hardware-tests.output-signal", 'O', true, "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", &kCommandMetadata[79]},
-    {Screen::Debug, "Client Tests", "", "Check a serial terminal using the maintenance console or modem port. These tests cannot run in the browser.", Screen::Client, false, false, false, false, "client-tests", 'F', true, "Serial terminal diagnostics and X/Y/ZMODEM", &kCommandMetadata[80]},
-    {Screen::Client, "Display patterns", "*TEST ", "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", Screen::Client, true, false, false, false, "client-tests.display", 'A', true, "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", &kCommandMetadata[81]},
-    {Screen::Client, "Measure screen", "*TEST SIZE", "Measure the serial terminal size, with a ruler or manual entry if needed.", Screen::Client, false, false, false, false, "client-tests.size", 'B', true, "Measure the serial terminal size, with a ruler or manual entry if needed.", &kCommandMetadata[82]},
-    {Screen::Client, "Keyboard codes", "*TEST KEYS", "Show the keys sent by the serial terminal. Press Ctrl-] to finish.", Screen::Client, false, false, false, false, "client-tests.keys", 'C', true, "Show the keys sent by the serial terminal. Press Ctrl-] to finish.", &kCommandMetadata[83]},
-    {Screen::Client, "Terminal identification", "*TEST ID", "Ask the serial terminal to identify itself and show its replies.", Screen::Client, false, false, false, false, "client-tests.id", 'D', true, "Ask the serial terminal to identify itself and show its replies.", &kCommandMetadata[84]},
-    {Screen::Client, "Echo and line endings", "*TEST ECHO", "Check line endings and local echo. Press Ctrl-] to finish.", Screen::Client, false, false, false, false, "client-tests.echo", 'E', true, "Check line endings and local echo. Press Ctrl-] to finish.", &kCommandMetadata[85]},
-    {Screen::Client, "Transmit and RTS", "*TEST TX=", "Send data for the selected duration and check the pause signal.", Screen::Client, true, false, false, false, "client-tests.tx", 'F', true, "Send data for the selected duration and check the pause signal.", &kCommandMetadata[86]},
-    {Screen::Client, "Receive and CTS", "*TEST RX=", "Receive data for the selected duration and check flow control.", Screen::Client, true, false, false, false, "client-tests.rx", 'G', true, "Receive data for the selected duration and check flow control.", &kCommandMetadata[87]},
-    {Screen::Client, "Cable and signals", "*TEST CABLE", "Check RS232 cable signals and restore them afterwards. This test needs RS232.", Screen::Client, false, false, false, false, "client-tests.cable", 'H', true, "Check RS232 cable signals and restore them afterwards. This test needs RS232.", &kCommandMetadata[88]},
-    {Screen::Client, "Terminal bell", "*TEST BELL", "Send the terminal bell and confirm whether it was heard.", Screen::Client, false, false, false, false, "client-tests.bell", 'I', true, "Send the terminal bell and confirm whether it was heard.", &kCommandMetadata[89]},
-    {Screen::Client, "Serial format", "*TEST FORMAT", "Show the configured serial speed and format.", Screen::Client, false, false, false, false, "client-tests.format", 'J', true, "Show the configured serial speed and format.", &kCommandMetadata[90]},
-    {Screen::Client, "File transfers", "*TEST TRANSFER=", "Test a serial file transfer using XMODEM, YMODEM or ZMODEM.", Screen::Client, true, false, false, false, "client-tests.transfer", 'K', true, "Test a serial file transfer using XMODEM, YMODEM or ZMODEM.", &kCommandMetadata[91]},
-    {Screen::Client, "Results summary", "*TEST SUMMARY", "Show the serial terminal findings, saved settings and last transfer.", Screen::Client, false, false, false, false, "client-tests.summary", 'L', true, "Show the serial terminal findings, saved settings and last transfer.", &kCommandMetadata[92]},
-    {Screen::Client, "Edit client findings", "*TEST SET=", "Enter the character set, screen size and backspace key for this serial port.", Screen::Client, true, false, false, false, "client-tests.edit", 'M', true, "Enter the character set, screen size and backspace key for this serial port.", &kCommandMetadata[93]},
-    {Screen::Client, "Save client findings", "*TEST APPLY", "Confirm in the terminal to save the findings for this serial port.", Screen::Client, false, false, false, false, "client-tests.apply", 'N', true, "Confirm in the terminal to save the findings for this serial port.", &kCommandMetadata[94]},
-    {Screen::Client, "Reset client settings", "*TEST RESET", "Confirm in the terminal to restore default settings for this serial port.", Screen::Client, false, false, false, false, "client-tests.reset", 'O', true, "Confirm in the terminal to restore default settings for this serial port.", &kCommandMetadata[95]},
+    {Screen::Wifi, "PPP address (NAT or this network)", "*SETTING=&L", "Choose where the computer's address comes from in a PPP internet call: private behind the modem, or one of its own on this network. Save a profile to keep the change.", Screen::Wifi, true, false, false, false, "wifi-clock.internet-ppp-address", 'M', true, "Choose where the computer's address comes from in a PPP internet call: private behind the modem, or one of its own on this network. Save a profile to keep the change.", &kCommandMetadata[40]},
+    {Screen::Options, "Clock", "", "Set the modem clock, time zone and time server.", Screen::Clock, false, false, false, false, "clock", 'D', true, "Set the modem clock, time zone and time server.", &kCommandMetadata[41]},
+    {Screen::Clock, "Time", "*TIME", "Show the local time after the clock has synchronised with a time server.", Screen::Clock, false, false, false, false, "wifi-clock.time", 'A', true, "Show the local time after the clock has synchronised with a time server.", &kCommandMetadata[42]},
+    {Screen::Clock, "Time zone", "*TZ=", "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", Screen::Clock, true, false, false, false, "wifi-clock.time-zone", 'B', true, "Choose a time zone or enter a POSIX clock rule. Daylight saving follows the selected rule.", &kCommandMetadata[43]},
+    {Screen::Clock, "NTP server", "*NTP=", "Choose a time server using letters, digits, hyphens and dots. Do not start with a dot or hyphen, end with a dot, or leave an empty name part.", Screen::Clock, true, false, false, false, "wifi-clock.ntp-server", 'C', true, "Choose a time server using letters, digits, hyphens and dots. Do not start with a dot or hyphen, end with a dot, or leave an empty name part.", &kCommandMetadata[44]},
+    {Screen::Options, "Updates", "", "Manage software updates, the device password and resets.", Screen::Updates, false, false, false, false, "updates-reset", 'E', true, "Manage firmware, password, restart and reset", &kCommandMetadata[45]},
+    {Screen::Updates, "Firmware version", "*VER", "Show the firmware version and build information.", Screen::Updates, false, false, false, false, "updates-reset.firmware-version", 'A', true, "Show the firmware version and build information.", &kCommandMetadata[46]},
+    {Screen::Updates, "OTA status", "*OTA?", "Show the wireless update policy and remaining update window.", Screen::Updates, false, false, false, false, "updates-reset.ota-status", 'B', true, "Show the wireless update policy and remaining update window.", &kCommandMetadata[47]},
+    {Screen::Updates, "OTA policy / window", "*OTA=", "Choose when wireless updates are allowed. Leave the menu before uploading.", Screen::Updates, true, false, false, false, "updates-reset.ota-policy-window", 'C', true, "Choose when wireless updates are allowed. Leave the menu before uploading.", &kCommandMetadata[48]},
+    {Screen::Updates, "Change device password", "*PASS=", "Choose a device password of 8 to 32 printable characters. This is saved immediately.", Screen::Updates, true, true, false, false, "updates-reset.change-device-password", 'D', true, "Choose a device password of 8 to 32 printable characters. This is saved immediately.", &kCommandMetadata[49]},
+    {Screen::Updates, "Web interface", "*WEB=", "Turn the browser interface on or off. Turning it off closes browser sessions.", Screen::Updates, true, false, false, false, "updates-reset.web-interface", 'E', true, "Turn the browser interface on or off. Turning it off closes browser sessions.", &kCommandMetadata[50]},
+    {Screen::Updates, "Network console", "*NETCONSOLE=", "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", Screen::Updates, true, false, false, false, "updates-reset.network-console", 'F', true, "Turn the network console on or off on TCP port 2001. Turning it off closes the connected client.", &kCommandMetadata[51]},
+    {Screen::Options, "Reset", "", "Restart the modem or restore factory settings.", Screen::Reset, false, false, false, false, "reset", 'F', true, "Restart the modem or restore factory settings.", &kCommandMetadata[52]},
+    {Screen::Reset, "Restart", "*RESTART", "Restart the device after confirmation. This closes the menu.", Screen::Reset, false, false, false, true, "updates-reset.restart", 'A', true, "Restart the device after confirmation. This closes the menu.", &kCommandMetadata[53]},
+    {Screen::Reset, "Factory reset", "*FACTORY", "Erase all settings and passwords after confirmation. This closes the menu.", Screen::Reset, false, false, false, true, "updates-reset.factory-reset", 'B', true, "Erase all settings and passwords after confirmation. This closes the menu.", &kCommandMetadata[54]},
+    {Screen::Options, "Export Configuration", "*EXPORT", "Show commands that restore your settings. Passwords are left out.", Screen::Options, false, false, false, false, "export-configuration", 'G', true, "Export modem configuration safely", &kCommandMetadata[55]},
+    {Screen::Main, "Help", "", "Find project information, commands and diagnostic tools.", Screen::Help, false, false, false, false, "help", 'E', true, "Find project information, commands and diagnostic tools.", &kCommandMetadata[56]},
+    {Screen::Help, "About", "*ABOUT", "Show the version, build information and software credits.", Screen::Help, false, false, false, false, "about", 'A', true, "Show version, device and project information", &kCommandMetadata[57]},
+    {Screen::Help, "GitHub", "*GITHUB", "Open the project repository for source, documentation, credits and licences.", Screen::Help, false, false, false, false, "github", 'B', true, "Open the project repository for source, documentation, credits and licences.", &kCommandMetadata[58]},
+    {Screen::Help, "Command Reference", "*REFERENCE", "Show the standard modem commands and the device commands.", Screen::Help, false, false, false, false, "command-reference", 'C', true, "Browse AT commands and usage examples", &kCommandMetadata[59]},
+    {Screen::Help, "Diagnostics", "", "View diagnostic events and restart information.", Screen::Debug, false, false, false, false, "debug", 'D', true, "View diagnostic logs and reset/crash data", &kCommandMetadata[60]},
+    {Screen::Debug, "View log", "*LOG", "Show recent diagnostic events. Passwords and call data are never recorded.", Screen::Debug, false, false, false, false, "debug.view-log", 'A', true, "Show recent diagnostic events. Passwords and call data are never recorded.", &kCommandMetadata[61]},
+    {Screen::Debug, "Verbosity", "*LOG=", "Choose how much diagnostic detail to keep until restart.", Screen::Debug, true, false, false, false, "debug.verbosity", 'B', true, "Choose how much diagnostic detail to keep until restart.", &kCommandMetadata[62]},
+    {Screen::Debug, "Clear debug log", "*LOG=CLEAR", "Clear the diagnostic events held in memory.", Screen::Debug, false, false, false, false, "debug.clear-debug-log", 'C', true, "Clear the diagnostic events held in memory.", &kCommandMetadata[63]},
+    {Screen::Debug, "Reset / crash information", "*RESETINFO", "Show the saved restart reason and any available crash information.", Screen::Debug, false, false, false, false, "debug.reset-crash-information", 'D', true, "Show the saved restart reason and any available crash information.", &kCommandMetadata[64]},
+    {Screen::Debug, "Hardware Tests", "", "Check the lights, speaker and serial electronics.", Screen::Hardware, false, false, false, false, "hardware-tests", 'E', true, "Run guided and individual hardware tests", &kCommandMetadata[65]},
+    {Screen::Hardware, "Guided tests", "*HWTEST", "Walk through hardware checks. Serial line and loopback steps are skipped when using RS232.", Screen::Hardware, false, false, false, false, "hardware-tests.guided-tests", 'A', true, "Walk through hardware checks. Serial line and loopback steps are skipped when using RS232.", &kCommandMetadata[66]},
+    {Screen::Hardware, "Pin map", "*HWPINS", "Show which processor pins connect to each part.", Screen::Hardware, false, false, false, false, "hardware-tests.pin-map", 'B', true, "Show which processor pins connect to each part.", &kCommandMetadata[67]},
+    {Screen::Hardware, "Board information", "*HWINFO", "Show the processor, memory, firmware and file storage information.", Screen::Hardware, false, false, false, false, "hardware-tests.board-information", 'C', true, "Show the processor, memory, firmware and file storage information.", &kCommandMetadata[68]},
+    {Screen::Hardware, "Files", "*HWFILES", "List the files stored on the device.", Screen::Hardware, false, false, false, false, "hardware-tests.files", 'D', true, "List the files stored on the device.", &kCommandMetadata[69]},
+    {Screen::Hardware, "LEDs", "*HWLED=", "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", Screen::Hardware, true, false, false, false, "hardware-tests.leds", 'E', true, "Light an indicator or run a light pattern. Automatic mode returns control to the modem.", &kCommandMetadata[70]},
+    {Screen::Hardware, "Amplifier", "*HWAMP=", "Choose automatic speaker control or force the amplifier on or off.", Screen::Hardware, true, false, false, false, "hardware-tests.amplifier", 'F', true, "Choose automatic speaker control or force the amplifier on or off.", &kCommandMetadata[71]},
+    {Screen::Hardware, "Test volume", "*HWVOL=", "Set the hardware test volume or use the physical volume knob.", Screen::Hardware, true, false, false, false, "hardware-tests.test-volume", 'G', true, "Set the hardware test volume or use the physical volume knob.", &kCommandMetadata[72]},
+    {Screen::Hardware, "Tone / sweep", "*HWTONE=", "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.tone-sweep", 'H', true, "Play a fixed test frequency, a telephone tone or a frequency sweep. Press any key to stop.", &kCommandMetadata[73]},
+    {Screen::Hardware, "DTMF", "*HWDTMF=", "Play touch-tone digits, star, hash or the letters A to D. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.dtmf", 'I', true, "Play touch-tone digits, star, hash or the letters A to D. Press any key to stop.", &kCommandMetadata[74]},
+    {Screen::Hardware, "Pulse", "*HWPULSE=", "Play UK pulse-dial clicks for digits zero to nine. Press any key to stop.", Screen::Hardware, true, false, false, false, "hardware-tests.pulse", 'J', true, "Play UK pulse-dial clicks for digits zero to nine. Press any key to stop.", &kCommandMetadata[75]},
+    {Screen::Hardware, "Potentiometer", "*HWPOT", "Show live readings from the volume knob. Press any key to stop.", Screen::Hardware, false, false, false, false, "hardware-tests.potentiometer", 'K', true, "Show live readings from the volume knob. Press any key to stop.", &kCommandMetadata[76]},
+    {Screen::Hardware, "RS232 lines", "*HWLINES", "Check the RS232 control lines. Use the maintenance console because this takes over RS232.", Screen::Hardware, false, false, true, false, "hardware-tests.rs232-lines", 'L', true, "Check the RS232 control lines. Use the maintenance console because this takes over RS232.", &kCommandMetadata[77]},
+    {Screen::Hardware, "Loopback", "*HWLOOP=ALL", "Run the serial loopback tests. Use the maintenance console because this takes over RS232.", Screen::Hardware, false, false, true, false, "hardware-tests.loopback", 'M', true, "Run the serial loopback tests. Use the maintenance console because this takes over RS232.", &kCommandMetadata[78]},
+    {Screen::Hardware, "Bridge", "*HWBRIDGE", "Bridge the maintenance console to RS232. This takes over the RS232 port.", Screen::Hardware, false, false, true, false, "hardware-tests.bridge", 'N', true, "Bridge the maintenance console to RS232. This takes over the RS232 port.", &kCommandMetadata[79]},
+    {Screen::Hardware, "Output signal", "*HWSIG=", "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", Screen::Hardware, true, false, true, false, "hardware-tests.output-signal", 'O', true, "Drive an RS232 output while idle. Use the maintenance console because this takes over RS232.", &kCommandMetadata[80]},
+    {Screen::Debug, "Client Tests", "", "Check a serial terminal using the maintenance console or modem port. These tests cannot run in the browser.", Screen::Client, false, false, false, false, "client-tests", 'F', true, "Serial terminal diagnostics and X/Y/ZMODEM", &kCommandMetadata[81]},
+    {Screen::Client, "Display patterns", "*TEST ", "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", Screen::Client, true, false, false, false, "client-tests.display", 'A', true, "Check how your serial terminal displays text and colour. Confirm the result in the terminal.", &kCommandMetadata[82]},
+    {Screen::Client, "Measure screen", "*TEST SIZE", "Measure the serial terminal size, with a ruler or manual entry if needed.", Screen::Client, false, false, false, false, "client-tests.size", 'B', true, "Measure the serial terminal size, with a ruler or manual entry if needed.", &kCommandMetadata[83]},
+    {Screen::Client, "Keyboard codes", "*TEST KEYS", "Show the keys sent by the serial terminal. Press Ctrl-] to finish.", Screen::Client, false, false, false, false, "client-tests.keys", 'C', true, "Show the keys sent by the serial terminal. Press Ctrl-] to finish.", &kCommandMetadata[84]},
+    {Screen::Client, "Terminal identification", "*TEST ID", "Ask the serial terminal to identify itself and show its replies.", Screen::Client, false, false, false, false, "client-tests.id", 'D', true, "Ask the serial terminal to identify itself and show its replies.", &kCommandMetadata[85]},
+    {Screen::Client, "Echo and line endings", "*TEST ECHO", "Check line endings and local echo. Press Ctrl-] to finish.", Screen::Client, false, false, false, false, "client-tests.echo", 'E', true, "Check line endings and local echo. Press Ctrl-] to finish.", &kCommandMetadata[86]},
+    {Screen::Client, "Transmit and RTS", "*TEST TX=", "Send data for the selected duration and check the pause signal.", Screen::Client, true, false, false, false, "client-tests.tx", 'F', true, "Send data for the selected duration and check the pause signal.", &kCommandMetadata[87]},
+    {Screen::Client, "Receive and CTS", "*TEST RX=", "Receive data for the selected duration and check flow control.", Screen::Client, true, false, false, false, "client-tests.rx", 'G', true, "Receive data for the selected duration and check flow control.", &kCommandMetadata[88]},
+    {Screen::Client, "Cable and signals", "*TEST CABLE", "Check RS232 cable signals and restore them afterwards. This test needs RS232.", Screen::Client, false, false, false, false, "client-tests.cable", 'H', true, "Check RS232 cable signals and restore them afterwards. This test needs RS232.", &kCommandMetadata[89]},
+    {Screen::Client, "Terminal bell", "*TEST BELL", "Send the terminal bell and confirm whether it was heard.", Screen::Client, false, false, false, false, "client-tests.bell", 'I', true, "Send the terminal bell and confirm whether it was heard.", &kCommandMetadata[90]},
+    {Screen::Client, "Serial format", "*TEST FORMAT", "Show the configured serial speed and format.", Screen::Client, false, false, false, false, "client-tests.format", 'J', true, "Show the configured serial speed and format.", &kCommandMetadata[91]},
+    {Screen::Client, "File transfers", "*TEST TRANSFER=", "Test a serial file transfer using XMODEM, YMODEM or ZMODEM.", Screen::Client, true, false, false, false, "client-tests.transfer", 'K', true, "Test a serial file transfer using XMODEM, YMODEM or ZMODEM.", &kCommandMetadata[92]},
+    {Screen::Client, "Results summary", "*TEST SUMMARY", "Show the serial terminal findings, saved settings and last transfer.", Screen::Client, false, false, false, false, "client-tests.summary", 'L', true, "Show the serial terminal findings, saved settings and last transfer.", &kCommandMetadata[93]},
+    {Screen::Client, "Edit client findings", "*TEST SET=", "Enter the character set, screen size and backspace key for this serial port.", Screen::Client, true, false, false, false, "client-tests.edit", 'M', true, "Enter the character set, screen size and backspace key for this serial port.", &kCommandMetadata[94]},
+    {Screen::Client, "Save client findings", "*TEST APPLY", "Confirm in the terminal to save the findings for this serial port.", Screen::Client, false, false, false, false, "client-tests.apply", 'N', true, "Confirm in the terminal to save the findings for this serial port.", &kCommandMetadata[95]},
+    {Screen::Client, "Reset client settings", "*TEST RESET", "Confirm in the terminal to restore default settings for this serial port.", Screen::Client, false, false, false, false, "client-tests.reset", 'O', true, "Confirm in the terminal to restore default settings for this serial port.", &kCommandMetadata[96]},
 };
 struct ModelTheme { unsigned speed; const char *label; const char *shortLabel; unsigned rgb; };
 constexpr ModelTheme kModelThemes[] = {

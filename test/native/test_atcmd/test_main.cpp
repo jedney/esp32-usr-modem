@@ -411,6 +411,28 @@ void test_s_register_bit() {
     ENDS_WITH(r.type("ATS13.8=1\r"), "ERROR\r\n");
 }
 
+void test_ppp_address_option_is_kept_in_s55() {
+    fakes::MemoryStore st;
+    Rig r(st);
+    TEST_ASSERT_FALSE(modemcfg::lanDialup(r.a()));
+    ENDS_WITH(r.type("AT&L1\r"), "OK\r\n");
+    TEST_ASSERT_TRUE(modemcfg::lanDialup(r.a()));
+    CONTAINS(r.type("ATS55?\r"), "\r\n001\r\n");
+    ENDS_WITH(r.type("AT&L2\r"), "ERROR\r\n");
+    ENDS_WITH(r.type("ATS55=2\r"), "ERROR\r\n");
+    ENDS_WITH(r.type("ATS55.1=1\r"), "ERROR\r\n");
+    TEST_ASSERT_TRUE(modemcfg::lanDialup(r.a()));
+    r.type("AT&W&L0\r");
+    TEST_ASSERT_FALSE(modemcfg::lanDialup(r.a()));
+    r.type("ATZ\r");  // back from the saved profile
+    TEST_ASSERT_TRUE(modemcfg::lanDialup(r.a()));
+    r.type("AT&F\r");
+    TEST_ASSERT_FALSE(modemcfg::lanDialup(r.a()));
+    // ATI1 is still the Sportster's ROM checksum.
+    r.type("ATI1\r");
+    TEST_ASSERT_FALSE(modemcfg::lanDialup(r.a()));
+}
+
 // --- Result codes -------------------------------------------------------------------------
 
 void test_result_texts_and_numbers() {
@@ -1013,6 +1035,7 @@ int main() {
     RUN_TEST(test_s_register_set_and_query);
     RUN_TEST(test_s_register_select_then_equals_and_query);
     RUN_TEST(test_s_register_bit);
+    RUN_TEST(test_ppp_address_option_is_kept_in_s55);
     RUN_TEST(test_result_texts_and_numbers);
     RUN_TEST(test_x_levels);
     RUN_TEST(test_port_result_uses_v_q_and_x);

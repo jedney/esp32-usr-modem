@@ -866,6 +866,12 @@ bool Port::runAmpersand(const char *&p, bool *stop) {
             return true;
         case 'W':
             return number(p, modemcfg::kTemplates - 1, &n) && modem_.writeTemplate(n, baud_);
+        case 'L':  // project addition: PPP address, 0 private with NAT, 1 from the network
+            if (!number(p, 1, &n)) {
+                return false;
+            }
+            a.s[modemcfg::kLanRegister] = static_cast<uint8_t>(n);
+            return true;
         case 'V':  // project addition: ATI4 and ATI5 together
             if (!number(p, 0, &n)) {
                 return false;

@@ -13,7 +13,7 @@
 
 ## Inventory and navigation
 
-The shared top-level order is Status, Phone Book, Call History, Settings and Help (A-E in AT*CONFIG). Settings contains General Settings, Sounds, Wi-Fi, Clock, Updates, Reset and Export Configuration. Help contains About, GitHub, Command Reference and Diagnostics. Diagnostics retains its log and reset-information tools plus Hardware Tests and serial-only Client Tests; the browser omits Client Tests. Nested groups have Back controls in the browser and X/Esc in the terminal. There are 96 production bindings. Submenus use A-O. General Settings has 13 items, Wi-Fi has 12, Clock has three, Updates has six and Reset has two. Profile editing retains 25 modem fields and 64 S-registers, with S1 read only.
+The shared top-level order is Status, Phone Book, Call History, Settings and Help (A-E in AT*CONFIG). Settings contains General Settings, Sounds, Wi-Fi, Clock, Updates, Reset and Export Configuration. Help contains About, GitHub, Command Reference and Diagnostics. Diagnostics retains its log and reset-information tools plus Hardware Tests and serial-only Client Tests; the browser omits Client Tests. Nested groups have Back controls in the browser and X/Esc in the terminal. There are 97 production bindings. Submenus use A-O. General Settings has 13 items, Wi-Fi has 13, Clock has three, Updates has six and Reset has two. Profile editing retains 25 modem fields and 64 S-registers, with S1 read only.
 
 Upload image is under Settings > Updates. DCD/RI/CTS toggles and Stop test are under Help > Diagnostics > Hardware Tests; only active line tests show the toggles and only active hardware tests show Stop test. Help > Log out, Upload image and Recent console history are browser-only.
 

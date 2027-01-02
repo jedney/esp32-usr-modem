@@ -2,6 +2,9 @@
 #include <cstring>
 
 namespace dialup {
+namespace {
+constexpr uint32_t kLeaseWaitMs = 20000;  // from dialling to an address on the network
+}  // namespace
 bool Dialer::start(hostport::Session &session, const char *text, bool pulse) {
     auto target = dialstring::classify(text);
     if (target.kind != dialstring::Kind::Special ||
@@ -27,6 +30,13 @@ bool Dialer::start(hostport::Session &session, const char *text, bool pulse) {
     session_ = &session;
     protocol_ = target.special == dialstring::Special::Ppp ? Protocol::Ppp : Protocol::Slip;
     profile_ = modem_.active();
+    startedAt_ = clock_();
+    // SLIP cannot tell the computer its address, so AT&L1 is for PPP only.
+    options_.lan = protocol_ == Protocol::Ppp && modemcfg::lanDialup(profile_);
+    if (options_.lan) {
+        options_.peer = 0;
+        lan_.begin();
+    }
     const unsigned n = profile_.get(modemcfg::kAmpN);
     lineSpeed_ = n ? atcmd::lineSpeedForN(n) : modemcfg::kMaxLineSpeed;
     reportSpeed_ = profile_.lineExplicit ? lineSpeed_ : modem_.model();
@@ -36,7 +46,9 @@ bool Dialer::start(hostport::Session &session, const char *text, bool pulse) {
     dtr_ = session.dtrOn();
     target_ = {};
     strcpy(target_.number, target.number);
-    strcpy(target_.host, protocol_ == Protocol::Ppp ? "Internet (PPP)" : "Internet (SLIP)");
+    strcpy(target_.host, options_.lan                 ? "Internet (PPP, LAN)"
+                         : protocol_ == Protocol::Ppp ? "Internet (PPP)"
+                                                      : "Internet (SLIP)");
     target_.kind = protocol_ == Protocol::Ppp ? calls::Kind::Ppp : calls::Kind::Slip;
     target_.port = 0;
     if (observer_) {
@@ -63,6 +75,7 @@ void Dialer::cancel() {
     if (!session_)
         return;
     engine_.close();
+    lan_.end();
     sound_.stop();
     if (observer_ && observed_)
         observer_->ended(atcmd::Result::kNoCarrier);
@@ -81,8 +94,25 @@ void Dialer::fail(atcmd::Result result) {
     observed_ = false;
     cancel();
 }
+// True once the call has the address it needs. Until then it waits after the sounds.
+bool Dialer::leased() {
+    if (!options_.lan || options_.peer)
+        return true;
+    const LeaseState state = lan_.state();
+    if (state == LeaseState::Bound) {
+        options_.peer = lan_.address();
+        return true;
+    }
+    if (state != LeaseState::Waiting || clock_() - startedAt_ >= kLeaseWaitMs) {
+        engine_.stop(Reason::Address);
+        fail(atcmd::Result::kNoDialTone);
+    }
+    return false;
+}
 void Dialer::connect() {
     sound_.stop();
+    if (!leased())
+        return;
     if (!engine_.begin(protocol_, options_, clock_())) {
         fail(atcmd::Result::kNoCarrier);
         return;
@@ -108,6 +138,8 @@ void Dialer::poll() {
     if (stage_ == 4) {
         if (!net_.up() || net_.link().ip != stationIp_ || net_.link().mask != stationMask_)
             engine_.stop(Reason::Network);
+        else if (options_.lan && lan_.state() != LeaseState::Bound && session_->callUp())
+            engine_.stop(Reason::Address);
         if (!session_->callUp())
             cancel();
         else if (modem_.active().get(modemcfg::kM) == 2) {
@@ -163,8 +195,9 @@ atcmd::Reply Dialer::command(atcmd::Port &port, const char *args) {
     if (!*args || !strcmp(args, "?")) {
         char local[16], peer[16], dns[16];
         const auto &o = settings_.get();
+        const bool lan = active() ? options_.lan : modemcfg::lanDialup(modem_.active());
         netcfg::formatIp(o.local, local, sizeof local);
-        netcfg::formatIp(o.peer, peer, sizeof peer);
+        netcfg::formatIp(active() ? options_.peer : o.peer, peer, sizeof peer);
         netcfg::formatIp(active() ? options_.dns
                          : o.dns  ? o.dns
                                   : net_.link().dns,
@@ -177,6 +210,18 @@ atcmd::Reply Dialer::command(atcmd::Port &port, const char *args) {
                     : engine_.ready()             ? "PPP ready"
                                                   : "PPP negotiating",
                     reasonName(engine_.reason()));
+        if (lan) {
+            uint8_t mac[6];
+            lan_.mac(mac);
+            port.printf(
+                "PPP address: from this network (&L1); computer=%s; DHCP MAC "
+                "%02X:%02X:%02X:%02X:%02X:%02X\r\n",
+                active() && options_.peer ? peer : "none yet", mac[0], mac[1], mac[2], mac[3],
+                mac[4], mac[5]);
+            netcfg::formatIp(o.peer, peer, sizeof peer);
+        } else {
+            port.printf("PPP address: private, behind NAT (&L0)\r\n");
+        }
         port.printf("IP=%s,%s /30; DNS=%s (%s)\r\n", local, peer, o.dns ? "fixed" : "AUTO", dns);
         port.printf("Packets TX=%lu RX=%lu drops=%lu\r\n",
                     static_cast<unsigned long>(engine_.sent()),

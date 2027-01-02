@@ -13,13 +13,18 @@ void put(uint8_t *p, uint32_t n) {
 uint32_t read32(const uint8_t *p) {
     return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3];
 }
+bool hostIp(uint32_t ip) {
+    return (ip >> 24) && (ip >> 24) < 224 && (ip >> 24) != 127;
+}
 }  // namespace
 bool validOptions(const Options &o) {
+    if (o.dns && !hostIp(o.dns))
+        return false;
+    if (o.lan)
+        return privateIp(o.local) && hostIp(o.peer) && o.peer != o.local;
     const unsigned a = o.local & 3, b = o.peer & 3;
     return privateIp(o.local) && (o.local & ~3u) == (o.peer & ~3u) && a != b && a && a < 3 && b &&
-           b < 3 &&
-           (!o.dns ||
-            ((o.dns >> 24) && (o.dns >> 24) < 224 && (o.dns >> 24) != 127 && o.dns != 0xffffffff));
+           b < 3;
 }
 bool overlaps(const Options &o, uint32_t address, uint32_t mask) {
     return address && ((o.local & mask) == (address & mask) || (address & ~3u) == (o.local & ~3u));
@@ -37,7 +42,7 @@ bool Settings::begin() {
     return true;
 }
 bool Settings::save(const Options &o) {
-    if (!validOptions(o))
+    if (o.lan || !validOptions(o))
         return false;
     uint8_t blob[24] = {'U', 'S', 'R', 'I', 1, 0, 0, 0};
     put(blob + 8, o.local);

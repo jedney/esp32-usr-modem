@@ -201,6 +201,10 @@ void test_export_replays_nondefault_profiles_and_phonebook_without_secrets() {
 void test_setting_wrapper_applies_validation_and_tone_choice() {
     Rig r;
     TEST_ASSERT_NOT_EQUAL(std::string::npos, r.run("*SETTING=&N39").find("ERROR"));
+    TEST_ASSERT_NOT_EQUAL(std::string::npos, r.run("*SETTING=&L1").find("OK"));
+    TEST_ASSERT_TRUE(modemcfg::lanDialup(r.modem.active()));
+    TEST_ASSERT_NOT_EQUAL(std::string::npos, r.run("*SETTING=&L1D666").find("ERROR"));
+    r.run("*SETTING=&L0");
     r.run("*SETTING=T0");
     TEST_ASSERT_EQUAL(0, r.modem.active().get(modemcfg::kTone));
     r.run("*SETTING=T1");

@@ -25,7 +25,7 @@ def test_generated_firmware_and_demo_are_current_and_deterministic():
             assert row[key] == value
     menu = json.loads((ROOT / "ui/menu-definition.json").read_text(encoding="utf-8"))
     assert [n["id"] for n in menu["main_menu"]] == ["status", "phonebook", "call-history", "settings-group", "help"]
-    assert len(list(ui.walk_menu(menu["main_menu"]))) == 96
+    assert len(list(ui.walk_menu(menu["main_menu"]))) == 97
 
 
 @pytest.mark.parametrize("change", [

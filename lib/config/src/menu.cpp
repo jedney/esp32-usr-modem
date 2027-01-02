@@ -271,6 +271,8 @@ void Terminal::currentValue(const Action &a, char *out, size_t cap) const {
         value = m.model();
     else if (!strcmp(cmd, "*SETTING=S0="))
         value = m.active().s[0];
+    else if (!strcmp(cmd, "*SETTING=&L"))
+        value = modemcfg::lanDialup(m.active());
     else if (!strcmp(cmd, "*BAUD=")) {
         if (!m.hostBaud()) {
             snprintf(out, cap, "AUTO");
