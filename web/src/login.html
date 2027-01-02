@@ -33,6 +33,15 @@
       <button class="button primary login-submit" type="submit">Log in</button>
     </form>
   </main>
+  <aside class="login-call" id="login-call" aria-labelledby="login-call-title" hidden>
+    <h2 id="login-call-title"><span class="dot"></span>Modem online</h2>
+    <dl>
+      <dt>Time online</dt><dd id="login-call-time"></dd>
+      <dt>Dialled</dt><dd id="login-call-dialled"></dd>
+      <dt>Call type</dt><dd id="login-call-type"></dd>
+      <dt id="login-call-ip-label">IP address</dt><dd id="login-call-ip"></dd>
+    </dl>
+  </aside>
   <footer class="login-footer">Copyright 2026 Jon Edney · <a href="https://github.com/jedney/esp32-usr-modem" target="_blank" rel="noopener noreferrer">github.com/jedney/esp32-usr-modem</a></footer>
 </div>
 </body>

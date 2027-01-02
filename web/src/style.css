@@ -58,6 +58,16 @@
 .login-footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
 .login-footer a { color: inherit; }
 .login-form .field input { box-sizing: border-box; }
+/* The call in progress: bottom right, or below the form where it would cover the page. */
+.login-call { position: fixed; right: 16px; bottom: 16px; width: 300px; padding: 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.login-call h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: 13px; color: var(--good); }
+.login-call dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 12px; }
+.login-call dt { color: var(--muted); }
+.login-call dd { margin: 0; text-align: right; font-family: var(--font); overflow-wrap: anywhere; }
+@media (max-width: 1080px), (max-height: 560px) {
+    .login-call { position: static; flex: none; width: min(420px, 100%); margin: 16px auto 0; }
+}
 .login-submit { width: 100%; margin-top: 22px; font-weight: 600; }
 .signed-out .button { text-decoration: none; }
 body.logged-out .workspace { display: none; }

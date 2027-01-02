@@ -422,7 +422,7 @@ The ESP32-S3 needs a **2.4 GHz Wi-Fi network**. Have its network name and passwo
    You can instead enter `AT*WIFIJOIN="My Network"`. At `Password (Enter for none):`, type the Wi-Fi password and press Enter. The prompt masks your input. Wait for a successful connection and note the IP address; the network is saved only after a successful join.
 
 3. On a computer connected to the same local network, open **http://usr-modem.local**. If that name does not resolve, use the IP address from the console, for example `http://192.168.1.42`.
-4. Log in with username **admin** and the **device password** recorded during firmware setup. If you have lost it, `AT*PASS` on the maintenance console generates a new password and shows it once. Changing the password ends existing browser logins.
+4. Log in with username **admin** and the **device password** recorded during firmware setup. If you have lost it, `AT*PASS` on the maintenance console generates a new password and shows it once. Changing the password ends existing browser logins. During a call the login page also shows, without a login, how long the modem has been online, what it dialled, the call type and the IP address.
 5. Set the model to match your label, using **Settings → General Settings**, or enter one of these commands in the terminal:
 
    ```text

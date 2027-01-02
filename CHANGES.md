@@ -11,6 +11,12 @@ Every change that is pushed bumps `VERSION` and adds an entry here (`python scri
 
 ## [Unreleased]
 
+## [3.3] - 2027-01-02
+
+### Added
+
+- The login page shows a read-only box in the bottom right corner while the modem is online: time online, the number or host dialled, the call type and the IP address. Anyone who can open the login page can see it.
+
 ## [3.2] - 2027-01-02
 
 ### Added

@@ -28,12 +28,26 @@ The configuration list and the menu bar share one inventory and one set of comma
 
 Assets are compressed into the existing LittleFS image, including the generated `ui-data.js` catalogue for the explicitly synthetic browser demo and `ui-commands.js` for typed command metadata. Both JavaScript catalogues are static assets behind the same login as the page. `ui-commands.js` exports the 96 menu bindings with friendly text, types, ranges, choices and raw command templates generated from `lib/config/ui-bindings.json`; it contains no live setting values or credentials. `ui/README.md` defines the schema and unit conversion. These assets add no WebSocket messages or ownership changes.
 
+## Call status on the login page
+
+While a call is connected (any type, in either direction), the login page shows a read-only box in the bottom right corner of the window, or below the form in a small window. It asks `GET /api/call` every five seconds while the tab is visible and counts the seconds in between. The box goes away when the call ends or the modem stops answering. Dialling and ringing do not show.
+
+| Row | Shows |
+|---|---|
+| Time online | Time since `CONNECT` |
+| Dialled | The phonebook number with its host, the host or IP address dialled directly, or `666` / `667`; `Incoming call` for an answered call. A port other than the usual one is added |
+| Call type | Telnet, Raw TCP, SSH, PPP or SLIP |
+| IP address | The other end, or in a PPP or SLIP call the computer's own address. Left out until it is known |
+
+Nobody has to log in to read this, so the endpoint returns these fields and nothing else.
+
 ## HTTP endpoints
 
 | Method and path | Auth | Purpose |
 |---|---|---|
 | `GET /login` | None | The login page (`login.html`). A browser with a valid session gets `303` to `/` |
-| `GET /login.js`, `/style.css`, `/menubar.css`, `/usr-logo.png`, the two fonts | None | What the login page shows; nothing else is public |
+| `GET /login.js`, `/status.js`, `/style.css`, `/menubar.css`, `/usr-logo.png`, the two fonts | None | What the login page shows; besides these and the call status below, nothing is public |
+| `GET /api/call` | None | The call in progress, for the login page: `{"online":false}`, or `{"online":true,"incoming":false,"mode":"telnet\|raw\|ssh\|ppp\|slip","dialled":"1 (bbs.example.com)","ip":"192.0.2.7","seconds":754}` |
 | `POST /api/login` | Host + Origin | Login form (`application/x-www-form-urlencoded`, at most 256 bytes, exactly `username` and `password`). Success: `303` to `/` with the session cookie. Failure: `303` to `/login?error=invalid\|wait\|busy\|unavailable` |
 | `GET /`, `GET /<file>` | Session | Page files from LittleFS. Without a session, `/` and `/index.html` get `303` to `/login`; other files get `401` |
 | `GET /api/auth` | Session | `{"user":"admin","expires":<seconds left>,"csrf":"<token>"}` |
